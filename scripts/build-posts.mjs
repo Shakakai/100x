@@ -89,6 +89,16 @@ function firstText(body) {
   return p ? p.replace(/[*_`>\[\]]/g, '').trim().slice(0, 220) : '';
 }
 
+// best-effort parse of free-form dates ("Mar 2025 — Present", "Jun 2019",
+// "Class of 2005") into a sortable key; lists render most-recent-first
+const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function sortKeyOf(dateStr) {
+  const m = dateStr.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4})/i);
+  if (m) return (+m[2]) * 12 + MONTHS[m[1].slice(0, 3).toLowerCase()];
+  const y = dateStr.match(/(\d{4})/);
+  return y ? (+y[1]) * 12 : 0;
+}
+
 // ---------- markdown -> html (deliberately small subset) ----------
 function mdInline(s) {
   return s
@@ -147,11 +157,13 @@ function build() {
       photos,
       photo: photos[0] || null, // list-card thumbnail
       tag: meta.tag || null,
-      excerpt: meta.excerpt || firstText(body)
+      excerpt: meta.excerpt || firstText(body),
+      sortKey: sortKeyOf(req(f, meta, 'date'))
     };
     records.push(rec);
     writeFileSync(join(dataDir, rec.slug + '.json'), JSON.stringify({ ...rec, html: mdToHtml(body) }, null, 2) + '\n');
   }
+  records.sort((a, b) => b.sortKey - a.sortKey); // most recent first
   writeFileSync(join(dataDir, 'index.json'), JSON.stringify(records, null, 2) + '\n');
   const html = readFileSync(indexPath, 'utf8');
   const s = html.indexOf(START), e = html.indexOf(END);

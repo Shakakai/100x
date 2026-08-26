@@ -13,5 +13,6 @@
   "photo": null,
   "tag": null,
   "excerpt": "Ran product engineering for BizSphere, a sales enablement platform used by 50,000 IBM sellers. Architected its SPA and client-side state management years before those patterns were standard.",
+  "sortKey": 24089,
   "html": "<p>Ran product engineering for <strong>BizSphere</strong>, a sales enablement platform used by <strong>50,000 IBM sales professionals</strong> worldwide.</p>\n<p>Architected the BizSphere single-page application and built a <strong>state management library for data loading and caching</strong> — roughly five years before comparable patterns became standard — plus a reusable UI and graphing component library that accelerated prototyping across teams.</p>"
 }

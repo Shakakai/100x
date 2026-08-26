@@ -39,7 +39,7 @@
   }
 
   #contactBtn {
-    position: absolute; bottom: 44px; right: 40px;
+    position: absolute; bottom: 44px; left: 40px;
     pointer-events: auto;
     font-family: 'Orbitron', sans-serif;
     font-size: 13px; font-weight: 700; letter-spacing: 0.3em;
@@ -57,8 +57,8 @@
   }
 
   #playBtn {
-    position: absolute; top: 40px; right: 40px;
     pointer-events: auto;
+    width: 38px; height: 38px;
     font-family: 'Share Tech Mono', ui-monospace, monospace;
     font-size: 13px;
     color: #35e0ff; background: rgba(0, 40, 60, 0.25);
@@ -167,35 +167,48 @@
   }
   #modal .close:hover { color: #fff; text-shadow: 0 0 10px rgba(0,229,255,.9); }
 
-  /* explore panel */
-  #panelBtn {
-    position: absolute; top: 92px; right: 40px;
-    pointer-events: auto; z-index: 9;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.3em;
-    color: #35e0ff; background: rgba(0, 40, 60, 0.25);
-    border: 1px solid rgba(0,229,255,.7);
-    padding: 11px 18px 11px 22px;
-    cursor: pointer;
-    text-shadow: 0 0 8px rgba(0,229,255,.8);
-    box-shadow: 0 0 12px rgba(0,229,255,.35), inset 0 0 12px rgba(0,229,255,.12);
-    transition: all .2s ease;
-  }
-  #panelBtn:hover {
-    background: rgba(0,229,255,.15);
-    box-shadow: 0 0 24px rgba(0,229,255,.6), inset 0 0 18px rgba(0,229,255,.25);
-  }
+  /* explore panel: always open */
   #panel {
     position: absolute; top: 0; right: 0; height: 100%;
     width: min(400px, 100vw);
     pointer-events: none; z-index: 8;
-    transform: translateX(103%);
-    transition: transform .45s cubic-bezier(.2,.9,.25,1);
     padding: 140px 0 60px 0;
   }
-  #panel.open { transform: translateX(0); }
   #panel[data-tab="professional"] { --accent: #ff9f1c; }
   #panel[data-tab="personal"] { --accent: #40ff66; }
+  /* city filter chip shown at the top of the list while filtered */
+  .listhead {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    width: 100%; font-family: inherit; font-size: 9px; letter-spacing: 0.24em;
+    color: var(--accent, #35e0ff);
+    background: rgba(0,30,45,.35);
+    border: 1px solid rgba(0,229,255,.35);
+    padding: 9px 12px; margin-bottom: 12px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .listhead:hover { background: rgba(0,229,255,.1); box-shadow: 0 0 10px rgba(0,229,255,.25); }
+  .listhead .clear { color: rgba(191,239,255,.5); }
+
+  /* zoom controls, left side */
+  #zoomCtl {
+    position: absolute; left: 36px; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px;
+    pointer-events: auto; z-index: 9;
+  }
+  #zoomCtl button {
+    width: 38px; height: 38px;
+    font-family: 'Share Tech Mono', monospace; font-size: 20px; line-height: 1;
+    color: #35e0ff; background: rgba(0, 40, 60, 0.25);
+    border: 1px solid rgba(0,229,255,.7); cursor: pointer;
+    text-shadow: 0 0 8px rgba(0,229,255,.8);
+    box-shadow: 0 0 12px rgba(0,229,255,.35), inset 0 0 12px rgba(0,229,255,.12);
+    transition: all .2s ease;
+  }
+  #zoomCtl button:hover {
+    background: rgba(0,229,255,.15);
+    box-shadow: 0 0 24px rgba(0,229,255,.6), inset 0 0 18px rgba(0,229,255,.25);
+  }
   #panel .inner {
     height: 100%; display: flex; flex-direction: column;
     pointer-events: auto;
@@ -357,12 +370,13 @@
 
   @media (max-width: 640px) {
     header { top: 24px; left: 24px; }
-    #contactBtn { bottom: 40px; right: 24px; }
-    #playBtn { top: 26px; right: 24px; }
-    #panelBtn { top: 78px; right: 24px; }
-    #panel { width: 100vw; padding: 130px 0 80px 0; }
-    #detail { left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; transform: translateY(24px) scale(.95); }
-    #detail .d-box { max-height: 52vh; }
+    #contactBtn { bottom: 40px; left: 24px; }
+    #zoomCtl { left: 16px; }
+    /* always-open panel becomes a bottom sheet so the globe stays visible */
+    #panel { width: 100vw; height: 42vh; top: auto; bottom: 0; padding: 0; }
+    #panel .inner { border-right: none; border-top: 1px solid rgba(0,229,255,.4); }
+    #detail { left: 12px; right: 12px; top: 66px; bottom: auto; width: auto; transform: translateY(-12px) scale(.95); }
+    #detail .d-box { max-height: 44vh; }
     #status { display: none; }
   }
 </style>
@@ -405,20 +419,23 @@
     <h1>100X AI</h1>
     <p class="tagline">TODD'S WEBLOG</p>
   </header>
-  <button id="playBtn" aria-label="Pause rotation">&#10074;&#10074;</button>
   <button id="contactBtn">CONTACT</button>
-  <button id="panelBtn">EXPLORE</button>
-  <aside id="panel" data-tab="professional" aria-hidden="true" aria-label="Explore">
+  <div id="zoomCtl">
+    <button id="playBtn" aria-label="Pause rotation">&#10074;&#10074;</button>
+    <button id="zoomIn" aria-label="Zoom in">+</button>
+    <button id="zoomOut" aria-label="Zoom out">&minus;</button>
+  </div>
+  <aside id="panel" data-tab="personal" aria-label="Posts">
     <div class="inner">
       <div class="tabs">
-        <button class="tab active" data-tab="professional">PROFESSIONAL</button>
-        <button class="tab" data-tab="personal">PERSONAL</button>
+        <button class="tab" data-tab="professional">PROFESSIONAL</button>
+        <button class="tab active" data-tab="personal">PERSONAL</button>
       </div>
       <div class="list" id="panelList"></div>
     </div>
   </aside>
   <div id="status">SYS.ONLINE <span class="dot">&#9679;</span> 11 CITIES LIVED <span class="dot2">&#9679;</span> 39 PLACES VISITED</div>
-  <div id="hint">DRAG TO ROTATE &#183; HOVER A PIN</div>
+  <div id="hint">DRAG TO ROTATE &#183; SCROLL TO ZOOM &#183; CLICK A PIN</div>
 </div>
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Contact">
@@ -516,7 +533,98 @@
       "photos": [],
       "photo": null,
       "tag": null,
-      "excerpt": "Own product strategy for an AI-powered simulation platform that turns business questions into petabyte-scale data science. Shipped an agentic AI data scientist and Populus, a Ray-based simulation engine handling 10PB workloads."
+      "excerpt": "Own product strategy for an AI-powered simulation platform that turns business questions into petabyte-scale data science. Shipped an agentic AI data scientist and Populus, a Ray-based simulation engine handling 10PB workloads.",
+      "sortKey": 24302
+    },
+    {
+      "slug": "02-100x-ai-consulting",
+      "category": "professional",
+      "title": "Founder / Fractional Chief AI Officer",
+      "date": "Aug 2023 — Mar 2025",
+      "location": "Seattle, WA",
+      "pin": "SEATTLE, WA",
+      "lat": 47.61,
+      "lon": -122.33,
+      "org": "100x AI Consulting",
+      "url": "https://www.linkedin.com/in/toddcullen/",
+      "photos": [],
+      "photo": null,
+      "tag": null,
+      "excerpt": "Founded an AI product consultancy for Fortune 500s and venture-backed startups — LLM systems, voice and chat assistants, and clinical-grade patient communication automation with hard guardrails.",
+      "sortKey": 24283
+    },
+    {
+      "slug": "08-volcano-coffee-run",
+      "category": "personal",
+      "title": "Volcano Coffee Run",
+      "date": "Apr 2023",
+      "location": "Kona, Big Island, HI",
+      "pin": "KONA, BIG ISLAND, HI",
+      "lat": 19.64,
+      "lon": -156,
+      "org": null,
+      "url": null,
+      "photos": [
+        "https://picsum.photos/seed/kona23a/900/500",
+        "https://picsum.photos/seed/kona23b/900/500"
+      ],
+      "photo": "https://picsum.photos/seed/kona23a/900/500",
+      "tag": null,
+      "excerpt": "Coffee farms on the volcano slope, manta rays after dark.",
+      "sortKey": 24279
+    },
+    {
+      "slug": "03-the-ancestral-detour",
+      "category": "personal",
+      "title": "The Ancestral Detour",
+      "date": "Aug 2022",
+      "location": "Glenfarne, Ireland",
+      "pin": "GLENFARNE, IRELAND",
+      "lat": 54.28,
+      "lon": -7.99,
+      "org": null,
+      "url": null,
+      "photos": [],
+      "photo": null,
+      "tag": null,
+      "excerpt": "Chasing family history up the coast — a ruined ballroom, a pub session, and rain that arrived horizontally.",
+      "sortKey": 24271
+    },
+    {
+      "slug": "05-reef-and-ruins",
+      "category": "personal",
+      "title": "Reef & Ruins",
+      "date": "Jan 2021",
+      "location": "Belmopan, Belize",
+      "pin": "BELMOPAN, BELIZE",
+      "lat": 17.25,
+      "lon": -88.77,
+      "org": null,
+      "url": null,
+      "photos": [
+        "https://picsum.photos/seed/belize21a/900/500"
+      ],
+      "photo": "https://picsum.photos/seed/belize21a/900/500",
+      "tag": null,
+      "excerpt": "Snorkeling the barrier reef by day, jungle lodges by night.",
+      "sortKey": 24252
+    },
+    {
+      "slug": "03-jaspr-health",
+      "category": "professional",
+      "title": "Chief Technology Officer",
+      "date": "May 2020 — Aug 2023",
+      "location": "Seattle, WA",
+      "pin": "SEATTLE, WA",
+      "lat": 47.61,
+      "lon": -122.33,
+      "org": "Jaspr Health",
+      "url": "https://jasprhealth.com",
+      "photos": [],
+      "photo": null,
+      "tag": null,
+      "excerpt": "Owned the technical and regulatory path to FDA clearance for a conversational AI delivering suicide risk assessment in emergency departments. HIPAA/HITECH rebuild; NIH and SAMHSA funded clinical trials.",
+      "sortKey": 24244
     },
     {
       "slug": "01-midnight-sun-drive",
@@ -537,75 +645,25 @@
       ],
       "photo": "https://picsum.photos/seed/iceland19a/900/500",
       "tag": null,
-      "excerpt": "Ten days circling the Ring Road — waterfalls you can walk behind, black sand beaches, and daylight that never ends."
+      "excerpt": "Ten days circling the Ring Road — waterfalls you can walk behind, black sand beaches, and daylight that never ends.",
+      "sortKey": 24233
     },
     {
-      "slug": "02-100x-ai-consulting",
-      "category": "professional",
-      "title": "Founder / Fractional Chief AI Officer",
-      "date": "Aug 2023 — Mar 2025",
-      "location": "Seattle, WA",
-      "pin": "SEATTLE, WA",
-      "lat": 47.61,
-      "lon": -122.33,
-      "org": "100x AI Consulting",
-      "url": "https://www.linkedin.com/in/toddcullen/",
-      "photos": [],
-      "photo": null,
-      "tag": null,
-      "excerpt": "Founded an AI product consultancy for Fortune 500s and venture-backed startups — LLM systems, voice and chat assistants, and clinical-grade patient communication automation with hard guardrails."
-    },
-    {
-      "slug": "02-neon-and-ramen",
-      "category": "personal",
-      "title": "Neon & Ramen",
-      "date": "Oct 2016",
-      "location": "Tokyo, Japan",
-      "pin": "TOKYO, JAPAN",
-      "lat": 35.68,
-      "lon": 139.69,
-      "org": null,
-      "url": null,
-      "photos": [
-        "https://picsum.photos/seed/tokyo16a/900/500",
-        "https://picsum.photos/seed/tokyo16b/900/500",
-        "https://picsum.photos/seed/tokyo16c/900/500"
-      ],
-      "photo": "https://picsum.photos/seed/tokyo16a/900/500",
-      "tag": null,
-      "excerpt": "A week of izakayas, arcades, and getting happily lost between Shinjuku and Shimokitazawa."
-    },
-    {
-      "slug": "03-jaspr-health",
+      "slug": "04-remarkably",
       "category": "professional",
       "title": "Chief Technology Officer",
-      "date": "May 2020 — Aug 2023",
+      "date": "Jan 2019 — Mar 2020",
       "location": "Seattle, WA",
       "pin": "SEATTLE, WA",
       "lat": 47.61,
       "lon": -122.33,
-      "org": "Jaspr Health",
-      "url": "https://jasprhealth.com",
+      "org": "Remarkably",
+      "url": "https://www.remarkably.com",
       "photos": [],
       "photo": null,
       "tag": null,
-      "excerpt": "Owned the technical and regulatory path to FDA clearance for a conversational AI delivering suicide risk assessment in emergency departments. HIPAA/HITECH rebuild; NIH and SAMHSA funded clinical trials."
-    },
-    {
-      "slug": "03-the-ancestral-detour",
-      "category": "personal",
-      "title": "The Ancestral Detour",
-      "date": "Aug 2022",
-      "location": "Glenfarne, Ireland",
-      "pin": "GLENFARNE, IRELAND",
-      "lat": 54.28,
-      "lon": -7.99,
-      "org": null,
-      "url": null,
-      "photos": [],
-      "photo": null,
-      "tag": null,
-      "excerpt": "Chasing family history up the coast — a ruined ballroom, a pub session, and rain that arrived horizontally."
+      "excerpt": "Built v1 of a multifamily real estate marketing analytics SaaS and grew it from zero to $1.2M ARR in nine months through data-driven product strategy.",
+      "sortKey": 24228
     },
     {
       "slug": "04-island-hopping",
@@ -625,41 +683,8 @@
       ],
       "photo": "https://picsum.photos/seed/bali18a/900/500",
       "tag": null,
-      "excerpt": "Scooters, rice terraces, and a ferry to Lombok for empty surf breaks."
-    },
-    {
-      "slug": "04-remarkably",
-      "category": "professional",
-      "title": "Chief Technology Officer",
-      "date": "Jan 2019 — Mar 2020",
-      "location": "Seattle, WA",
-      "pin": "SEATTLE, WA",
-      "lat": 47.61,
-      "lon": -122.33,
-      "org": "Remarkably",
-      "url": "https://www.remarkably.com",
-      "photos": [],
-      "photo": null,
-      "tag": null,
-      "excerpt": "Built v1 of a multifamily real estate marketing analytics SaaS and grew it from zero to $1.2M ARR in nine months through data-driven product strategy."
-    },
-    {
-      "slug": "05-reef-and-ruins",
-      "category": "personal",
-      "title": "Reef & Ruins",
-      "date": "Jan 2021",
-      "location": "Belmopan, Belize",
-      "pin": "BELMOPAN, BELIZE",
-      "lat": 17.25,
-      "lon": -88.77,
-      "org": null,
-      "url": null,
-      "photos": [
-        "https://picsum.photos/seed/belize21a/900/500"
-      ],
-      "photo": "https://picsum.photos/seed/belize21a/900/500",
-      "tag": null,
-      "excerpt": "Snorkeling the barrier reef by day, jungle lodges by night."
+      "excerpt": "Scooters, rice terraces, and a ferry to Lombok for empty surf breaks.",
+      "sortKey": 24218
     },
     {
       "slug": "05-stormx",
@@ -675,23 +700,46 @@
       "photos": [],
       "photo": null,
       "tag": null,
-      "excerpt": "Architected the Microtask API on Node.js, AWS Lambda, and Elastic Beanstalk for a blockchain rewards platform; launched to 100K+ users in its first quarter."
+      "excerpt": "Architected the Microtask API on Node.js, AWS Lambda, and Elastic Beanstalk for a blockchain rewards platform; launched to 100K+ users in its first quarter.",
+      "sortKey": 24216
     },
     {
-      "slug": "06-thoughtleadr",
-      "category": "professional",
-      "title": "Founder / Chief Product Officer",
-      "date": "May 2011 — Nov 2018",
-      "location": "San Francisco, CA",
-      "pin": "SAN FRANCISCO, CA",
-      "lat": 37.77,
-      "lon": -122.42,
-      "org": "ThoughtLeadr",
-      "url": "https://www.crunchbase.com/organization/thoughtleadr",
+      "slug": "07-street-food-diplomacy",
+      "category": "personal",
+      "title": "Street Food Diplomacy",
+      "date": "Nov 2017",
+      "location": "Hanoi, Vietnam",
+      "pin": "HANOI, VIETNAM",
+      "lat": 21.03,
+      "lon": 105.85,
+      "org": null,
+      "url": null,
       "photos": [],
       "photo": null,
       "tag": null,
-      "excerpt": "Founded a native advertising platform serving Reddit, Imgur, and 9GAG — 10B+ requests a month on a Haskell core, ad serving 30% faster than Google DFP. Acquired by Chaotic Moon in 2013."
+      "excerpt": "Tiny plastic stools, endless phở, and a train street that lived up to the name.",
+      "sortKey": 24214
+    },
+    {
+      "slug": "02-neon-and-ramen",
+      "category": "personal",
+      "title": "Neon & Ramen",
+      "date": "Oct 2016",
+      "location": "Tokyo, Japan",
+      "pin": "TOKYO, JAPAN",
+      "lat": 35.68,
+      "lon": 139.69,
+      "org": null,
+      "url": null,
+      "photos": [
+        "https://picsum.photos/seed/tokyo16a/900/500",
+        "https://picsum.photos/seed/tokyo16b/900/500",
+        "https://picsum.photos/seed/tokyo16c/900/500"
+      ],
+      "photo": "https://picsum.photos/seed/tokyo16a/900/500",
+      "tag": null,
+      "excerpt": "A week of izakayas, arcades, and getting happily lost between Shinjuku and Shimokitazawa.",
+      "sortKey": 24201
     },
     {
       "slug": "06-when-in-rome",
@@ -710,7 +758,25 @@
       ],
       "photo": "https://picsum.photos/seed/rome15a/900/500",
       "tag": null,
-      "excerpt": "Caravaggio hunting by day, cacio e pepe by night."
+      "excerpt": "Caravaggio hunting by day, cacio e pepe by night.",
+      "sortKey": 24188
+    },
+    {
+      "slug": "06-thoughtleadr",
+      "category": "professional",
+      "title": "Founder / Chief Product Officer",
+      "date": "May 2011 — Nov 2018",
+      "location": "San Francisco, CA",
+      "pin": "SAN FRANCISCO, CA",
+      "lat": 37.77,
+      "lon": -122.42,
+      "org": "ThoughtLeadr",
+      "url": "https://www.crunchbase.com/organization/thoughtleadr",
+      "photos": [],
+      "photo": null,
+      "tag": null,
+      "excerpt": "Founded a native advertising platform serving Reddit, Imgur, and 9GAG — 10B+ requests a month on a Haskell core, ad serving 30% faster than Google DFP. Acquired by Chaotic Moon in 2013.",
+      "sortKey": 24136
     },
     {
       "slug": "07-reigndesign",
@@ -726,23 +792,8 @@
       "photos": [],
       "photo": null,
       "tag": null,
-      "excerpt": "Co-founded a mobile creative studio serving luxury brands across Asia Pacific. Sold the first $1M in services and built one of the first enterprise iOS apps, for Standard Chartered Bank."
-    },
-    {
-      "slug": "07-street-food-diplomacy",
-      "category": "personal",
-      "title": "Street Food Diplomacy",
-      "date": "Nov 2017",
-      "location": "Hanoi, Vietnam",
-      "pin": "HANOI, VIETNAM",
-      "lat": 21.03,
-      "lon": 105.85,
-      "org": null,
-      "url": null,
-      "photos": [],
-      "photo": null,
-      "tag": null,
-      "excerpt": "Tiny plastic stools, endless phở, and a train street that lived up to the name."
+      "excerpt": "Co-founded a mobile creative studio serving luxury brands across Asia Pacific. Sold the first $1M in services and built one of the first enterprise iOS apps, for Standard Chartered Bank.",
+      "sortKey": 24109
     },
     {
       "slug": "08-ibm",
@@ -758,26 +809,8 @@
       "photos": [],
       "photo": null,
       "tag": null,
-      "excerpt": "Ran product engineering for BizSphere, a sales enablement platform used by 50,000 IBM sellers. Architected its SPA and client-side state management years before those patterns were standard."
-    },
-    {
-      "slug": "08-volcano-coffee-run",
-      "category": "personal",
-      "title": "Volcano Coffee Run",
-      "date": "Apr 2023",
-      "location": "Kona, Big Island, HI",
-      "pin": "KONA, BIG ISLAND, HI",
-      "lat": 19.64,
-      "lon": -156,
-      "org": null,
-      "url": null,
-      "photos": [
-        "https://picsum.photos/seed/kona23a/900/500",
-        "https://picsum.photos/seed/kona23b/900/500"
-      ],
-      "photo": "https://picsum.photos/seed/kona23a/900/500",
-      "tag": null,
-      "excerpt": "Coffee farms on the volcano slope, manta rays after dark."
+      "excerpt": "Ran product engineering for BizSphere, a sales enablement platform used by 50,000 IBM sellers. Architected its SPA and client-side state management years before those patterns were standard.",
+      "sortKey": 24089
     },
     {
       "slug": "09-wake-forest",
@@ -793,7 +826,8 @@
       "photos": [],
       "photo": null,
       "tag": "EDUCATION",
-      "excerpt": "Computational biology concentration — where the biology and the code first collided."
+      "excerpt": "Computational biology concentration — where the biology and the code first collided.",
+      "sortKey": 24060
     }
   ];
   // __POSTS_DATA_END__
@@ -1103,6 +1137,11 @@
   const flight = { active: false, t0: 0, dur: 1.7, fromRot: 0, toRot: 0, fromTilt: 0, toTilt: 0, from: null, to: null, om: 0, color: [1, 1, 1], progress: 0, arrivedAt: 0, pinName: null };
   let arcCount = 0, arcAlpha = 0;
 
+  // ---------- zoom state ----------
+  // zoom 1 = globe fit to viewport; anchor is the NDC point the wheel is over
+  let zoom = 1, zoomTarget = 1;
+  let anchorX = 0, anchorY = 0, anchorTX = 0, anchorTY = 0;
+
   function slerpLL(a, b, t) {
     const va = ll2v(a.lat, a.lon, 1), vb = ll2v(b.lat, b.lon, 1);
     const om = Math.acos(Math.max(-1, Math.min(1, va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2])));
@@ -1117,9 +1156,13 @@
     let toRot = -place.lon * D2R;
     while (toRot - rot > Math.PI) toRot -= Math.PI * 2;
     while (rot - toRot > Math.PI) toRot += Math.PI * 2;
+    // always spin at least one full revolution
+    if (Math.abs(toRot - rot) < Math.PI * 2) toRot += (toRot >= rot ? 1 : -1) * Math.PI * 2;
     flight.fromRot = rot; flight.toRot = toRot;
     flight.fromTilt = tilt;
     flight.toTilt = Math.max(-0.6, Math.min(1.0, place.lat * D2R));
+    // fast spin, scaled slightly by distance traveled
+    flight.dur = Math.min(1.0 + 0.18 * Math.abs(toRot - rot) / Math.PI, 2.6);
     flight.from = flight.to ? { lat: flight.to.lat, lon: flight.to.lon } : HOME;
     flight.to = { lat: place.lat, lon: place.lon };
     flight.color = color;
@@ -1178,14 +1221,30 @@
         if (d2 < best) { best = d2; found = p; }
       }
       if (found) {
-        // pins with posts fly there and open the first post; the detail
-        // panel's nav arrows cycle any other posts sharing the pin
-        const atPin = POSTS.filter(p => p.pin === found.name);
-        if (atPin.length) openPost(atPin[0]);
-        else stickyName = found.name;
-      } else stickyName = null;
+        // tap a pin: toggle a city filter on the post list
+        cityFilter = cityFilter === found.name ? null : found.name;
+        stickyName = cityFilter;
+        renderList();
+      } else {
+        stickyName = null;
+        if (cityFilter) { cityFilter = null; renderList(); }
+      }
     }
     dragging = false; canvas.classList.remove('dragging');
+  });
+
+  // ---------- zoom: wheel-to-cursor + left-side buttons ----------
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoomTarget = Math.max(1, Math.min(5, zoomTarget * Math.exp(-e.deltaY * 0.0015)));
+    anchorTX = (e.clientX / canvas.clientWidth) * 2 - 1;
+    anchorTY = -((e.clientY / canvas.clientHeight) * 2 - 1);
+  }, { passive: false });
+  document.getElementById('zoomIn').addEventListener('click', () => {
+    zoomTarget = Math.min(5, zoomTarget * 1.6); anchorTX = 0; anchorTY = 0;
+  });
+  document.getElementById('zoomOut').addEventListener('click', () => {
+    zoomTarget = Math.max(1, zoomTarget / 1.6); anchorTX = 0; anchorTY = 0;
   });
 
   const playBtn = document.getElementById('playBtn');
@@ -1240,10 +1299,11 @@
     prev = time;
     resize();
 
-    // flight: ease the globe to face the selected place, then hold briefly
+    // flight: spin fast, then ease out onto the selected place
+    const rotBefore = rot;
     if (flight.active) {
       const ft = Math.min(1, (time - flight.t0) / flight.dur);
-      const e = ft < 0.5 ? 4 * ft * ft * ft : 1 - Math.pow(-2 * ft + 2, 3) / 2;
+      const e = 1 - Math.pow(1 - ft, 4); // easeOutQuart: fast start, soft landing
       rot = flight.fromRot + (flight.toRot - flight.fromRot) * e;
       tilt = flight.fromTilt + (flight.toTilt - flight.fromTilt) * e;
       vel = 0;
@@ -1260,13 +1320,24 @@
     const holding = flight.active || detailOpenFlag || (flight.arrivedAt && time - flight.arrivedAt < 3.5);
     if (!dragging && !paused && !hoveredPin && !holding) rot += (BASE_SPEED + vel) * dt;
     if (!dragging) vel *= 0.96;
+    const rotVel = dt > 0.0001 ? (rot - rotBefore) / dt : 0;
+
+    // zoom: ease toward the wheel/button targets
+    zoom += (zoomTarget - zoom) * Math.min(1, dt * 9);
+    anchorX += (anchorTX - anchorX) * Math.min(1, dt * 9);
+    anchorY += (anchorTY - anchorY) * Math.min(1, dt * 9);
 
     const model = mul(rotX(tilt), rotY(rot));
     const fovHalf = 19 * Math.PI / 180;
     const aspect = W / H;
-    const dist = Math.max(3.9, 1.35 / (Math.tan(fovHalf) * aspect));
+    const tanH = Math.tan(fovHalf);
+    const baseDist = Math.max(3.9, 1.35 / (tanH * aspect));
+    const dist = baseDist / zoom;
+    // pan so the world point under the zoom anchor stays stationary on screen
+    const panX = -anchorX * baseDist * tanH * aspect * (1 - 1 / zoom);
+    const panY = -anchorY * baseDist * tanH * (1 - 1 / zoom);
     const proj = perspective(fovHalf * 2, aspect, 0.1, 100);
-    const view = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -dist, 1];
+    const view = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, panX, panY, -dist, 1];
     const vp = mul(proj, view);
     const mvp = mul(vp, model);
 
@@ -1307,6 +1378,23 @@
     drawLines(bufGrid, counts.grid, COL_GRID);
     drawLines(bufEquator, counts.equator, COL_EQUAT);
     drawLines(bufLand, counts.land, COL_LAND);
+
+    // spin motion blur: ghost copies trailing the globe at high angular speed
+    const blurAmt = Math.max(0, Math.min(1, (Math.abs(rotVel) - 1.6) / 5));
+    if (blurAmt > 0.02) {
+      for (let k = 1; k <= 2; k++) {
+        const tm = mul(rotX(tilt), rotY(rot - rotVel * dt * k * 1.5));
+        gl.uniformMatrix4fv(U.line.mvp, false, mul(vp, tm));
+        gl.uniformMatrix4fv(U.line.model, false, tm);
+        const a = blurAmt * 0.32 / k;
+        drawLines(bufGrid, counts.grid, [COL_GRID[0], COL_GRID[1], COL_GRID[2], COL_GRID[3] * a]);
+        drawLines(bufEquator, counts.equator, [COL_EQUAT[0], COL_EQUAT[1], COL_EQUAT[2], COL_EQUAT[3] * a]);
+        drawLines(bufLand, counts.land, [COL_LAND[0], COL_LAND[1], COL_LAND[2], COL_LAND[3] * a]);
+      }
+      gl.uniformMatrix4fv(U.line.mvp, false, mvp);
+      gl.uniformMatrix4fv(U.line.model, false, model);
+    }
+
     drawLines(bufStalks, counts.stalks, COL_STALK);
 
     // flight arc: revealed progressively by uProgress, fades after arrival
@@ -1401,7 +1489,7 @@
       const world = xform(model, ll2v(src.lat, src.lon, isCity ? 1.09 : 1.006));
       const len = Math.hypot(world[0], world[1], world[2]);
       p.facing = world[2] / len;
-      const vs = [world[0], world[1], world[2] - dist];
+      const vs = [world[0] + panX, world[1] + panY, world[2] - dist];
       const cx = proj[0] * vs[0], cy = proj[5] * vs[1], w2 = -vs[2];
       p.x = (cx / w2 * 0.5 + 0.5) * cw;
       p.y = (1 - (cy / w2 * 0.5 + 0.5)) * ch;
@@ -1452,9 +1540,8 @@
   // ---------- explore panel ----------
   const ACCENT = { professional: COL_MARKER, personal: COL_VISIT };
   const panel = document.getElementById('panel');
-  const panelBtn = document.getElementById('panelBtn');
   const panelList = document.getElementById('panelList');
-  let panelTab = 'professional', selected = null;
+  let panelTab = 'personal', selected = null, cityFilter = null;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
@@ -1474,24 +1561,32 @@
 
   function renderList() {
     panelList.innerHTML = '';
-    const items = POSTS.filter(p => p.category === panelTab);
-    items.forEach((it, i) => {
+    let items = POSTS.filter(p => p.category === panelTab);
+    if (cityFilter) {
+      items = items.filter(p => p.pin === cityFilter);
+      const head = document.createElement('button');
+      head.className = 'listhead';
+      head.innerHTML = '<span>FILTER: ' + esc(cityFilter) + '</span><span class="clear">&times; CLEAR</span>';
+      head.addEventListener('click', () => { cityFilter = null; stickyName = null; renderList(); });
+      panelList.appendChild(head);
+    }
+    items.forEach(it => {
       const el = document.createElement('div');
       el.className = 'card';
       el.setAttribute('role', 'button');
       el.tabIndex = 0;
-      if (selected && selected.tab === panelTab && selected.idx === i) el.classList.add('active');
+      if (selected && selected.slug === it.slug) el.classList.add('active');
       el.innerHTML = cardHTML(panelTab, it);
-      el.addEventListener('click', e => { if (e.target.closest('a')) return; selectItem(panelTab, i); });
-      el.addEventListener('keydown', e => { if (e.key === 'Enter') selectItem(panelTab, i); });
+      el.addEventListener('click', e => { if (e.target.closest('a')) return; selectItem(it); });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter') selectItem(it); });
       panelList.appendChild(el);
     });
   }
 
-  function selectItem(tab, idx) {
-    selected = { tab, idx };
+  function selectItem(post) {
+    selected = { slug: post.slug };
     renderList();
-    openPost(POSTS.filter(p => p.category === tab)[idx]);
+    openPost(post);
   }
 
   panel.querySelectorAll('.tab').forEach(btn => {
@@ -1502,11 +1597,6 @@
       panel.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === panelTab));
       renderList();
     });
-  });
-  panelBtn.addEventListener('click', () => {
-    const open = panel.classList.toggle('open');
-    panel.setAttribute('aria-hidden', String(!open));
-    panelBtn.textContent = open ? 'CLOSE' : 'EXPLORE';
   });
   renderList();
 
@@ -1661,6 +1751,8 @@
 
   function openPost(post) {
     if (!post) return;
+    // already viewing this city: just swap the post, no flight
+    if (detailOpenFlag && detailPost && detailPost.pin === post.pin) { showDetail(post); return; }
     pendingDetail = post;
     if (detail.classList.contains('open')) closeDetail();
     flyTo(post, ACCENT[post.category], post.pin);
@@ -1675,7 +1767,6 @@
     if (e.key !== 'Escape') return;
     modal.classList.remove('open');
     closeDetail();
-    if (panel.classList.contains('open')) panelBtn.click();
   });
   const emailLink = document.getElementById('emailLink');
   emailLink.addEventListener('click', e => {

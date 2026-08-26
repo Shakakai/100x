@@ -13,5 +13,6 @@
   "photo": null,
   "tag": null,
   "excerpt": "Architected the Microtask API on Node.js, AWS Lambda, and Elastic Beanstalk for a blockchain rewards platform; launched to 100K+ users in its first quarter.",
+  "sortKey": 24216,
   "html": "<p>Contract engagement with a <strong>blockchain-based mobile microtask and rewards platform</strong>.</p>\n<p>Architected the Microtask API on <strong>Node.js, AWS Lambda, and Elastic Beanstalk</strong>, then launched the service to <strong>100,000+ users</strong> with month-over-month growth above 10 percent in its first quarter.</p>"
 }
