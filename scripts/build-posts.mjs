@@ -5,6 +5,8 @@
 //   1. writes posts/data/<slug>.json  (full content, fetched on click)
 //   2. injects a `const POSTS = [...]` index into index.html between the
 //      __POSTS_DATA_START__ / __POSTS_DATA_END__ markers (fast first paint)
+//   3. writes p/<slug>/index.html     (pre-rendered page with Open Graph +
+//      Twitter Card metadata so social crawlers get title, blurb, and image)
 //
 // Frontmatter schema (per post):
 //   title     (required)  display title
@@ -32,14 +34,18 @@
 // Optional keys: pin (globe pin name, defaults to location uppercased),
 // org, url, photo/photos, tag, excerpt (defaults to first body paragraph).
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, watch } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync, watch } from 'node:fs';
 import { join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const postsDir = join(root, 'posts');
 const dataDir = join(postsDir, 'data');
+const staticDir = join(root, 'p');
 const indexPath = join(root, 'index.html');
+const templatePath = join(root, 'post.html');
+const SITE_ORIGIN = 'https://www.100-x.ai';
+const SITE_NAME = 'Todd Cullen — 100X';
 const START = '// __POSTS_DATA_START__';
 const END = '// __POSTS_DATA_END__';
 const CATEGORIES = ['professional', 'weblog']; // valid values for the frontmatter key
@@ -139,10 +145,99 @@ function mdToHtml(md) {
   return out.join('\n');
 }
 
+// ---------- static per-post pages (social / Open Graph metadata) ----------
+function escAttr(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function absUrl(src) {
+  if (!src) return null;
+  return /^https?:\/\//i.test(src) ? src : SITE_ORIGIN + '/' + src.replace(/^\//, '');
+}
+function imageSize(src) {
+  if (!src || /^https?:\/\//i.test(src)) {
+    const m = src && src.match(/\/(\d+)\/(\d+)\/?(?:\?.*)?$/);
+    return m ? { w: +m[1], h: +m[2] } : null;
+  }
+  const p = join(root, src);
+  if (!existsSync(p)) return null;
+  const buf = readFileSync(p);
+  if (buf.length > 24 && buf[0] === 0x89 && buf[1] === 0x50) {
+    return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  }
+  return null;
+}
+function isoDate(dateStr) {
+  const m = dateStr.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4})/i);
+  return m ? m[2] + '-' + String(MONTHS[m[1].slice(0, 3).toLowerCase()] + 1).padStart(2, '0') + '-01' : null;
+}
+
+function renderStaticPage(tpl, rec, html, sibs, idx) {
+  const url = SITE_ORIGIN + '/p/' + rec.slug + '/';
+  const img = absUrl(rec.photo);
+  const dims = img ? imageSize(rec.photo) : null;
+  const published = rec.category === 'weblog' ? isoDate(rec.date) : null;
+  const ogType = rec.category === 'weblog' ? 'article' : 'profile';
+
+  const meta = [
+    '<title>' + escAttr(rec.title) + ' — Todd Cullen</title>',
+    '<meta name="description" content="' + escAttr(rec.excerpt) + '">',
+    '<base href="/">',
+    '<link rel="canonical" href="' + url + '">',
+    '<meta property="og:type" content="' + ogType + '">',
+    '<meta property="og:site_name" content="' + escAttr(SITE_NAME) + '">',
+    '<meta property="og:title" content="' + escAttr(rec.title) + '">',
+    '<meta property="og:description" content="' + escAttr(rec.excerpt) + '">',
+    '<meta property="og:url" content="' + url + '">',
+    '<meta property="og:locale" content="en_US">',
+    img ? '<meta property="og:image" content="' + escAttr(img) + '">' : '',
+    dims ? '<meta property="og:image:width" content="' + dims.w + '">' : '',
+    dims ? '<meta property="og:image:height" content="' + dims.h + '">' : '',
+    published ? '<meta property="article:published_time" content="' + published + '">' : '',
+    '<meta name="twitter:card" content="' + (img ? 'summary_large_image' : 'summary') + '">',
+    '<meta name="twitter:title" content="' + escAttr(rec.title) + '">',
+    '<meta name="twitter:description" content="' + escAttr(rec.excerpt) + '">',
+    img ? '<meta name="twitter:image" content="' + escAttr(img) + '">' : ''
+  ].filter(Boolean).join('\n');
+
+  const catLabel = rec.category === 'weblog' && rec.type
+    ? 'WEBLOG &middot; ' + escAttr(rec.type) : escAttr(rec.category);
+  const fileClass = rec.category === 'weblog' && rec.type === 'professional'
+    ? 't-file weblog pro-writing' : 't-file ' + escAttr(rec.category);
+  const prev = idx > 0 ? sibs[idx - 1] : null;
+  const next = idx >= 0 && idx < sibs.length - 1 ? sibs[idx + 1] : null;
+  const photoBlock = rec.photos.length
+    ? '<div class="t-photo" id="tphoto" data-photos=\'' + escAttr(JSON.stringify(rec.photos)) + '\'>' +
+      '<img class="s-img" src="' + escAttr(rec.photos[0]) + '" alt="' + escAttr(rec.title) + '">' +
+      '</div>'
+    : '';
+  const nav = '<nav class="t-nav">' +
+    (prev ? '<a href="/p/' + prev.slug + '/"><span class="lbl">&#8249; PREV</span>' + escAttr(prev.title) + '</a>' : '<span></span>') +
+    (next ? '<a class="next" href="/p/' + next.slug + '/"><span class="lbl">NEXT &#8250;</span>' + escAttr(next.title) + '</a>' : '') +
+    '</nav>';
+  const mainHtml =
+    '<main id="post" data-static="true">' +
+    '<div class="' + fileClass + '"><span class="f-slug">FILE: ' + escAttr(rec.slug) + ' &middot; </span><span class="cat">' + catLabel + '</span></div>' +
+    '<h1>' + escAttr(rec.title) + '</h1>' +
+    (rec.org ? '<div class="t-org">' + escAttr(rec.org) + '</div>' : '') +
+    '<div class="t-meta">' + escAttr(rec.date) + ' &middot; ' + escAttr(rec.location) + (rec.tag ? ' &middot; ' + escAttr(rec.tag) : '') + '</div>' +
+    photoBlock +
+    '<div class="t-body">' + html + '</div>' +
+    nav +
+    '</main>';
+
+  const out = tpl
+    .replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, meta)
+    .replace(/<main id="post">[\s\S]*?<\/main>/, mainHtml);
+  const dir = join(staticDir, rec.slug);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), out);
+}
+
 // ---------- build ----------
 function build() {
   mkdirSync(dataDir, { recursive: true });
   const records = [];
+  const htmlMap = {};
   const files = readdirSync(postsDir).filter(f => f.endsWith('.md')).sort();
   for (const f of files) {
     const src = readFileSync(join(postsDir, f), 'utf8');
@@ -176,7 +271,8 @@ function build() {
       sortKey: sortKeyOf(req(f, meta, 'date'))
     };
     records.push(rec);
-    writeFileSync(join(dataDir, rec.slug + '.json'), JSON.stringify({ ...rec, html: mdToHtml(body) }, null, 2) + '\n');
+    htmlMap[rec.slug] = mdToHtml(body);
+    writeFileSync(join(dataDir, rec.slug + '.json'), JSON.stringify({ ...rec, html: htmlMap[rec.slug] }, null, 2) + '\n');
   }
   records.sort((a, b) => b.sortKey - a.sortKey); // most recent first
   writeFileSync(join(dataDir, 'index.json'), JSON.stringify(records, null, 2) + '\n');
@@ -185,7 +281,22 @@ function build() {
   if (s < 0 || e < 0 || e < s) throw new Error('POSTS markers not found in index.html');
   const block = START + '\n  const POSTS = ' + JSON.stringify(records, null, 2).split('\n').join('\n  ') + ';\n  ';
   writeFileSync(indexPath, html.slice(0, s) + block + html.slice(e));
-  console.log('posts:build — ' + records.length + ' posts -> posts/data/*.json + index.html POSTS index');
+
+  // Pre-render static pages so social crawlers get Open Graph metadata without JS
+  const tpl = readFileSync(templatePath, 'utf8');
+  mkdirSync(staticDir, { recursive: true });
+  const validSlugs = new Set(records.map(r => r.slug));
+  for (const entry of readdirSync(staticDir, { withFileTypes: true })) {
+    if (entry.isDirectory() && !validSlugs.has(entry.name)) {
+      rmSync(join(staticDir, entry.name), { recursive: true, force: true });
+    }
+  }
+  for (const rec of records) {
+    const sibs = records.filter(p => p.category === rec.category);
+    renderStaticPage(tpl, rec, htmlMap[rec.slug], sibs, sibs.findIndex(p => p.slug === rec.slug));
+  }
+
+  console.log('posts:build — ' + records.length + ' posts -> posts/data/*.json + index.html POSTS index + p/<slug>/index.html');
 }
 
 build();

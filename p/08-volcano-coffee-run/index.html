@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volcano Coffee Run — Todd Cullen</title>
+<meta name="description" content="Coffee farms on the volcano slope, manta rays after dark.">
+<base href="/">
+<link rel="canonical" href="https://www.100-x.ai/p/08-volcano-coffee-run/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Todd Cullen — 100X">
+<meta property="og:title" content="Volcano Coffee Run">
+<meta property="og:description" content="Coffee farms on the volcano slope, manta rays after dark.">
+<meta property="og:url" content="https://www.100-x.ai/p/08-volcano-coffee-run/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://picsum.photos/seed/kona23a/900/500">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="500">
+<meta property="article:published_time" content="2023-04-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Volcano Coffee Run">
+<meta name="twitter:description" content="Coffee farms on the volcano slope, manta rays after dark.">
+<meta name="twitter:image" content="https://picsum.photos/seed/kona23a/900/500">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #01030a;
+    font-family: 'Share Tech Mono', ui-monospace, Menlo, monospace;
+    color: #bfefff;
+    min-height: 100vh;
+  }
+  /* tron atmosphere: scanlines + vignette over the whole page */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(1,3,10,.22) 0 1px, transparent 1px 3px);
+  }
+  body::after {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 49;
+    background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,.55) 100%);
+  }
+  .corner { position: fixed; width: 26px; height: 26px; border: 1px solid rgba(0,229,255,.5); z-index: 51; }
+  .corner.tl { top: 16px; left: 16px; border-right: none; border-bottom: none; }
+  .corner.tr { top: 16px; right: 16px; border-left: none; border-bottom: none; }
+  .corner.bl { bottom: 16px; left: 16px; border-right: none; border-top: none; }
+  .corner.br { bottom: 16px; right: 16px; border-left: none; border-top: none; }
+
+  header {
+    max-width: 780px; margin: 0 auto; padding: 42px 28px 0;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  }
+  .brand {
+    font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 18px;
+    letter-spacing: 0.22em; color: #eafcff;
+    text-shadow: 0 0 8px rgba(0,229,255,.9), 0 0 24px rgba(0,229,255,.55);
+  }
+  .brand .sub {
+    display: block; margin-top: 6px;
+    font-family: 'Share Tech Mono', monospace; font-weight: 400;
+    font-size: 10px; letter-spacing: 0.5em; color: #35e0ff;
+  }
+  .back {
+    font-size: 11px; letter-spacing: 0.25em; color: #35e0ff; text-decoration: none;
+    border: 1px solid rgba(0,229,255,.5); padding: 8px 14px;
+    text-shadow: 0 0 8px rgba(0,229,255,.8);
+    box-shadow: 0 0 10px rgba(0,229,255,.25), inset 0 0 10px rgba(0,229,255,.1);
+    transition: all .15s ease; white-space: nowrap;
+  }
+  .back:hover { background: rgba(0,229,255,.12); box-shadow: 0 0 18px rgba(0,229,255,.5); }
+
+  main { max-width: 780px; margin: 0 auto; padding: 44px 28px 90px; }
+
+  .t-file { font-size: 10px; letter-spacing: 0.3em; color: rgba(53,224,255,.5); text-transform: uppercase; }
+  .t-file .cat { color: #ff9f1c; text-shadow: 0 0 8px rgba(255,159,28,.7); }
+  .t-file.weblog .cat { color: #40ff66; text-shadow: 0 0 8px rgba(64,255,102,.7); }
+  .t-file.weblog.pro-writing .cat { color: #ff9f1c; text-shadow: 0 0 8px rgba(255,159,28,.7); }
+
+  h1 {
+    margin-top: 16px;
+    font-family: 'Orbitron', sans-serif; font-weight: 900;
+    font-size: clamp(28px, 5vw, 46px); letter-spacing: 0.1em; text-transform: uppercase;
+    color: #eafcff;
+    text-shadow: 0 0 10px rgba(0,229,255,.8), 0 0 40px rgba(0,229,255,.35);
+  }
+  .t-org { margin-top: 10px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #35e0ff; }
+  .t-meta {
+    margin-top: 10px; padding-bottom: 22px;
+    font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(191,239,255,.5);
+    border-bottom: 1px solid rgba(0,229,255,.25);
+  }
+
+  /* slideshow: 1 photo = static, 2+ = controls + auto-advance */
+  .t-photo {
+    position: relative; margin-top: 30px; height: clamp(220px, 42vw, 380px);
+    overflow: hidden; border: 1px solid rgba(0,229,255,.3);
+    box-shadow: 0 0 24px rgba(0,229,255,.12);
+  }
+  .t-photo .s-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: saturate(.85) contrast(1.05); transition: opacity .18s ease;
+  }
+  .s-controls {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+    background: linear-gradient(transparent, rgba(1,3,10,.88));
+  }
+  .s-controls button {
+    background: rgba(1,3,10,.6); border: 1px solid rgba(0,229,255,.4);
+    color: #35e0ff; cursor: pointer; padding: 4px 12px;
+    font-family: inherit; font-size: 13px; transition: all .15s ease;
+  }
+  .s-controls button:hover { background: rgba(0,229,255,.15); box-shadow: 0 0 8px rgba(0,229,255,.35); }
+  .s-count { margin-left: auto; font-size: 10px; letter-spacing: 0.3em; color: rgba(191,239,255,.6); }
+
+  .t-body { margin-top: 34px; }
+  .t-body p { font-size: 15px; line-height: 1.85; color: rgba(191,239,255,.85); margin: 0 0 20px; }
+  .t-body h2 {
+    font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase; color: #35e0ff;
+    text-shadow: 0 0 10px rgba(0,229,255,.6);
+    margin: 38px 0 14px; padding-left: 14px;
+    border-left: 3px solid rgba(0,229,255,.6);
+  }
+  .t-body h3 {
+    font-family: 'Orbitron', sans-serif; font-size: 12px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(53,224,255,.8); margin: 26px 0 10px;
+  }
+  .t-body ul { margin: 0 0 20px; padding-left: 22px; }
+  .t-body li { font-size: 15px; line-height: 1.8; color: rgba(191,239,255,.85); margin-bottom: 8px; }
+  .t-body li::marker { color: #35e0ff; }
+  .t-body strong { color: #eafcff; text-shadow: 0 0 8px rgba(0,229,255,.35); }
+  .t-body a { color: #35e0ff; }
+  .t-body code { color: #ff9f1c; font-size: 13px; }
+  .t-body blockquote {
+    margin: 26px 0; padding: 16px 20px;
+    border-left: 3px solid rgba(255,159,28,.6);
+    background: rgba(0,30,45,.25);
+    font-size: 15px; line-height: 1.7; color: rgba(255,217,160,.85);
+  }
+  .t-body img {
+    max-width: 100%; display: block; margin: 24px 0;
+    border: 1px solid rgba(0,229,255,.3); box-shadow: 0 0 24px rgba(0,229,255,.12);
+  }
+  .t-body > p:first-of-type::first-letter {
+    font-family: 'Orbitron', sans-serif; font-size: 2.6em; font-weight: 700;
+    float: left; line-height: 0.85; padding: 4px 10px 0 0; color: #35e0ff;
+    text-shadow: 0 0 14px rgba(0,229,255,.8);
+  }
+
+  .t-nav {
+    margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid rgba(0,229,255,.25);
+    display: flex; justify-content: space-between; gap: 16px;
+  }
+  .t-nav a {
+    font-size: 11px; letter-spacing: 0.2em; color: #35e0ff; text-decoration: none;
+    text-transform: uppercase; transition: all .15s ease; max-width: 45%;
+  }
+  .t-nav a:hover { color: #fff; text-shadow: 0 0 10px rgba(0,229,255,.9); }
+  .t-nav a.next { text-align: right; margin-left: auto; }
+  .t-nav a .lbl { display: block; font-size: 8px; letter-spacing: 0.35em; color: rgba(191,239,255,.4); margin-bottom: 6px; }
+
+  .loading, .err { font-size: 11px; letter-spacing: 0.35em; color: rgba(53,224,255,.55); padding: 80px 0; text-align: center; }
+  .err { color: #ff9f1c; }
+
+  footer {
+    max-width: 780px; margin: 0 auto; padding: 0 28px 40px;
+    font-size: 9px; letter-spacing: 0.35em; color: rgba(53,224,255,.35);
+  }
+
+  /* header actions */
+  .h-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #readToggle {
+    font-family: 'Share Tech Mono', ui-monospace, Menlo, monospace;
+    font-size: 11px; letter-spacing: 0.25em; color: #35e0ff; text-transform: uppercase;
+    background: none; border: 1px solid rgba(0,229,255,.5); padding: 8px 14px;
+    cursor: pointer; text-shadow: 0 0 8px rgba(0,229,255,.8);
+    box-shadow: 0 0 10px rgba(0,229,255,.25), inset 0 0 10px rgba(0,229,255,.1);
+    transition: all .15s ease; white-space: nowrap;
+  }
+  #readToggle:hover { background: rgba(0,229,255,.12); box-shadow: 0 0 18px rgba(0,229,255,.5); }
+  #themeSwitch {
+    display: none; align-items: center; padding: 2px;
+    border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+  }
+  .theme-btn {
+    font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    background: none; border: none; border-radius: 4px; cursor: pointer;
+    color: var(--muted); padding: 5px 10px; transition: all .15s ease;
+  }
+  .theme-btn:hover { color: var(--heading); }
+  .theme-btn.active { background: var(--heading); color: var(--bg); }
+
+  /* ---------- reading mode (light + dark) ---------- */
+  body.reading {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #22262c;
+    --heading: #111418;
+    --muted: #5d6570;
+    --link: #1a56db;
+    --border: #e3e0da;
+    --kicker: #8a4b1f;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    transition: background .2s ease, color .2s ease;
+  }
+  body.reading[data-theme="dark"] {
+    --bg: #15171c;
+    --surface: #1d2027;
+    --text: #dde1e8;
+    --heading: #f4f6f9;
+    --muted: #99a3b3;
+    --link: #8ab4f8;
+    --border: #2b303a;
+    --kicker: #e5c07b;
+  }
+  body.reading::before, body.reading::after, body.reading .corner { display: none; }
+
+  body.reading header {
+    max-width: 760px; padding: 28px 28px 0; align-items: center;
+    font-family: 'Inter', sans-serif;
+  }
+  body.reading .brand {
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px;
+    letter-spacing: 0.08em; color: var(--heading); text-shadow: none;
+  }
+  body.reading .brand .sub {
+    font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 400;
+    letter-spacing: 0.08em; color: var(--muted); margin-top: 3px; text-transform: uppercase;
+  }
+  body.reading .back {
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.02em; color: var(--muted); text-transform: none;
+    border: 1px solid var(--border); border-radius: 6px;
+    background: var(--surface); padding: 7px 12px;
+    text-shadow: none; box-shadow: none;
+  }
+  body.reading .back:hover { color: var(--heading); border-color: var(--muted); box-shadow: none; }
+  body.reading #readToggle {
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.02em; text-transform: none;
+    color: var(--heading); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px;
+    text-shadow: none; box-shadow: none;
+  }
+  body.reading #readToggle:hover { border-color: var(--muted); box-shadow: none; }
+  body.reading #readToggle[aria-pressed="true"] {
+    background: var(--heading); color: var(--bg); border-color: var(--heading);
+  }
+  body.reading #themeSwitch { display: inline-flex; }
+
+  body.reading main { max-width: 720px; padding: 34px 28px 72px; }
+  body.reading .t-file {
+    font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; color: var(--kicker); text-transform: uppercase;
+  }
+  body.reading .f-slug { display: none; }
+  body.reading .t-file .cat,
+  body.reading .t-file.weblog .cat,
+  body.reading .t-file.weblog.pro-writing .cat { color: inherit; text-shadow: none; }
+  body.reading h1 {
+    font-family: 'Source Serif 4', Georgia, serif; font-weight: 700;
+    font-size: clamp(32px, 5.5vw, 44px); line-height: 1.15;
+    letter-spacing: -0.015em; text-transform: none;
+    color: var(--heading); text-shadow: none; margin-top: 12px;
+  }
+  body.reading .t-org { font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: 0.04em; color: var(--muted); text-shadow: none; }
+  body.reading .t-meta {
+    font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.03em;
+    text-transform: none; color: var(--muted);
+    border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-top: 14px;
+  }
+  body.reading .t-photo {
+    height: auto; aspect-ratio: 16 / 9; margin-top: 28px;
+    border: 1px solid var(--border); border-radius: 8px; box-shadow: none;
+  }
+  body.reading .t-photo .s-img { filter: none; }
+  body.reading .s-controls { background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+  body.reading .s-controls button {
+    font-family: 'Inter', sans-serif; border-radius: 4px;
+    border-color: rgba(255,255,255,.3); box-shadow: none; text-shadow: none;
+  }
+  body.reading .s-controls button:hover { background: rgba(255,255,255,.16); box-shadow: none; }
+  body.reading .s-count { font-family: 'Inter', sans-serif; letter-spacing: 0.08em; color: rgba(255,255,255,.85); }
+
+  body.reading .t-body { margin-top: 30px; }
+  body.reading .t-body p,
+  body.reading .t-body li {
+    font-size: 18px; line-height: 1.78; color: var(--text); margin: 0 0 1.35em;
+    text-rendering: optimizeLegibility;
+  }
+  body.reading .t-body h2 {
+    font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 700;
+    line-height: 1.3; letter-spacing: -0.01em; text-transform: none;
+    color: var(--heading); text-shadow: none;
+    margin: 2em 0 0.7em; padding-left: 0; border-left: none;
+  }
+  body.reading .t-body h3 {
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.06em; color: var(--heading); margin: 1.8em 0 0.6em;
+  }
+  body.reading .t-body strong { color: var(--heading); font-weight: 700; text-shadow: none; }
+  body.reading .t-body a {
+    color: var(--link); text-decoration: underline;
+    text-decoration-thickness: 1px; text-underline-offset: 3px;
+  }
+  body.reading .t-body a:hover { text-decoration-thickness: 2px; }
+  body.reading .t-body code {
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em;
+    background: var(--surface); color: var(--text); padding: 1px 5px; border-radius: 4px;
+  }
+  body.reading .t-body blockquote {
+    margin: 28px 0; padding: 12px 20px;
+    border-left: 3px solid var(--border); background: var(--surface);
+    font-size: 18px; font-style: italic; line-height: 1.7; color: var(--text);
+  }
+  body.reading .t-body img {
+    border: 1px solid var(--border); border-radius: 6px; box-shadow: none; margin: 28px 0;
+  }
+  body.reading .t-body > p:first-of-type::first-letter {
+    font-family: 'Source Serif 4', Georgia, serif; font-size: 3.15em; font-weight: 700;
+    line-height: 0.82; padding: 5px 10px 0 0; color: var(--heading); text-shadow: none;
+  }
+  body.reading .t-nav { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border); font-family: 'Inter', sans-serif; }
+  body.reading .t-nav a { font-size: 13px; letter-spacing: 0.01em; text-transform: none; color: var(--heading); text-decoration: none; }
+  body.reading .t-nav a:hover { color: var(--link); text-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+  body.reading .t-nav a .lbl { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  body.reading footer {
+    font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.05em;
+    color: var(--muted); text-transform: uppercase;
+  }
+
+  @media (max-width: 560px) {
+    header { flex-wrap: wrap; gap: 12px; }
+    .h-actions { gap: 8px; }
+    #readToggle, .back { padding: 7px 10px; font-size: 10px; letter-spacing: 0.15em; }
+    body.reading #readToggle, body.reading .back { font-size: 11px; letter-spacing: 0.01em; padding: 6px 9px; }
+    .theme-btn { padding: 5px 7px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="corner tl"></div><div class="corner tr"></div>
+<div class="corner bl"></div><div class="corner br"></div>
+
+<header>
+  <div class="brand">100X<span class="sub">CONTENT TERMINAL</span></div>
+  <div class="h-actions">
+    <div class="theme-switch" id="themeSwitch" role="group" aria-label="Reading theme">
+      <button type="button" class="theme-btn active" data-theme="light">LIGHT</button>
+      <button type="button" class="theme-btn" data-theme="dark">DARK</button>
+    </div>
+    <button type="button" id="readToggle" aria-pressed="false">READING MODE</button>
+    <a class="back" href="index.html">&#8592; GLOBE</a>
+  </div>
+</header>
+
+<main id="post" data-static="true"><div class="t-file weblog"><span class="f-slug">FILE: 08-volcano-coffee-run &middot; </span><span class="cat">WEBLOG &middot; personal</span></div><h1>Volcano Coffee Run</h1><div class="t-meta">Apr 2023 &middot; Kona, Big Island, HI</div><div class="t-photo" id="tphoto" data-photos='[&quot;https://picsum.photos/seed/kona23a/900/500&quot;,&quot;https://picsum.photos/seed/kona23b/900/500&quot;]'><img class="s-img" src="https://picsum.photos/seed/kona23a/900/500" alt="Volcano Coffee Run"></div><div class="t-body"><p>The Big Island is five climate zones and a live volcano wearing a lei. A week based in Kona: coffee country on the slopes of Hualālai by day, and one of the strangest and best wildlife encounters of my life after dark.</p>
+<h2>The Coffee Belt</h2>
+<p>Kona coffee grows on a narrow band of volcanic slope between roughly 700 and 2,500 feet, and the farms are small, family operations clinging to hillsides with million-dollar views. The farm tour circuit:</p>
+<ul><li>A fourth-generation farm where the owner explained pruning with the intensity of a surgeon</li><li>A <strong>cupping session</strong> that revealed my palate to be, charitably, "developing"</li><li>Learning that "Kona blend" is 10% Kona and 90% disappointment — buy single-estate or don't bother</li></ul>
+<p>The smell of a roaster running in an open-air shed above the Pacific is now permanently filed under "good days."</p>
+<h2>The Mantas</h2>
+<p>The headline event: <strong>night snorkeling with manta rays</strong>. You float on the surface holding a light board, the plankton come to the light, and then the mantas come to the plankton — twelve-foot wingspans doing slow barrel rolls inches below your chest. It is silent, weightless, and utterly unreal. One of them looped beneath me close enough that I could have counted gill slits.</p>
+<blockquote>Nothing on land prepares you for a manta ray doing ballet under your ribs at 9pm.</blockquote>
+<h2>The Volcano</h2>
+<p>The Big Island finale was <strong>Volcanoes National Park</strong> — the Kīlauea caldera steaming in the rain, a hike across a crater floor that erupted sixty years ago, and the quiet understanding that the ground here is a suggestion, not a fact.</p>
+<p>Flew home with four bags of coffee, a minor wetsuit tan, and a new benchmark for "night swim."</p></div><nav class="t-nav"><a href="/p/01-midnight-sun-drive/"><span class="lbl">&#8249; PREV</span>Midnight Sun Drive</a><a class="next" href="/p/05-reef-and-ruins/"><span class="lbl">NEXT &#8250;</span>Reef &amp; Ruins</a></nav></main>
+
+<footer>100X TERMINAL &#183; SYS.ONLINE</footer>
+
+<script>
+(function () {
+  'use strict';
+  const main = document.getElementById('post');
+  const slug = new URLSearchParams(location.search).get('p');
+  const readToggle = document.getElementById('readToggle');
+  const themeSwitch = document.getElementById('themeSwitch');
+
+  // ---------- reading mode + light/dark theme ----------
+  let savedTheme = null, savedMode = null;
+  try {
+    savedTheme = localStorage.getItem('100x_read_theme');
+    savedMode = localStorage.getItem('100x_reading_mode');
+  } catch (_) {}
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let readTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (prefersDark ? 'dark' : 'light');
+
+  function applyReadingMode(forceOn) {
+    const on = typeof forceOn === 'boolean' ? forceOn : !document.body.classList.contains('reading');
+    document.body.classList.toggle('reading', on);
+    document.body.dataset.theme = readTheme;
+    readToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    readToggle.textContent = on ? 'EXIT READING' : 'READING MODE';
+    themeSwitch.querySelectorAll('.theme-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.theme === readTheme);
+    });
+    try {
+      localStorage.setItem('100x_reading_mode', on ? '1' : '0');
+      localStorage.setItem('100x_read_theme', readTheme);
+    } catch (_) {}
+  }
+
+  readToggle.addEventListener('click', () => applyReadingMode());
+  themeSwitch.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => { readTheme = btn.dataset.theme; applyReadingMode(true); });
+  });
+  if (savedMode === '1') applyReadingMode(true);
+  else document.body.dataset.theme = readTheme;
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+  function buildSlideshow(container, photos) {
+    let idx = 0, paused = false, timer = null;
+    container.innerHTML = '<img class="s-img" src="' + esc(photos[0]) + '" alt="">' +
+      (photos.length > 1
+        ? '<div class="s-controls">' +
+          '<button class="s-prev" aria-label="Previous photo">&#8249;</button>' +
+          '<button class="s-play" aria-label="Pause slideshow">&#10074;&#10074;</button>' +
+          '<button class="s-next" aria-label="Next photo">&#8250;</button>' +
+          '<span class="s-count">1 / ' + photos.length + '</span>' +
+          '</div>'
+        : '');
+    if (photos.length < 2) return;
+    const img = container.querySelector('.s-img');
+    const count = container.querySelector('.s-count');
+    const playBtn = container.querySelector('.s-play');
+    function go(n) {
+      idx = (n + photos.length) % photos.length;
+      img.style.opacity = '0';
+      setTimeout(() => { img.src = photos[idx]; img.style.opacity = '1'; }, 180);
+      count.textContent = (idx + 1) + ' / ' + photos.length;
+    }
+    container.querySelector('.s-prev').addEventListener('click', () => go(idx - 1));
+    container.querySelector('.s-next').addEventListener('click', () => go(idx + 1));
+    playBtn.addEventListener('click', () => {
+      paused = !paused;
+      playBtn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+      playBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      if (timer) { clearInterval(timer); timer = null; }
+      if (!paused) timer = setInterval(() => go(idx + 1), 4500);
+    });
+    timer = setInterval(() => go(idx + 1), 4500);
+  }
+
+  function fail(msg) {
+    main.innerHTML = '<div class="err">' + esc(msg) + '</div>';
+  }
+
+  // Pre-rendered static page (/p/<slug>/): article HTML is already baked in
+  // for crawlers and first paint; only wire the slideshow and reading mode.
+  if (main.dataset.static === 'true') {
+    const tphoto = document.getElementById('tphoto');
+    if (tphoto && tphoto.dataset.photos) {
+      try { buildSlideshow(tphoto, JSON.parse(tphoto.dataset.photos)); } catch (_) {}
+    }
+    return;
+  }
+
+  if (!slug) { fail('NO FILE SPECIFIED — USE post.html?p=&lt;slug&gt;'); return; }
+
+  Promise.all([
+    fetch('posts/data/index.json').then(r => { if (!r.ok) throw new Error(); return r.json(); }),
+    fetch('posts/data/' + encodeURIComponent(slug) + '.json').then(r => { if (!r.ok) throw new Error(); return r.json(); })
+  ]).then(([index, post]) => {
+    document.title = post.title.toUpperCase() + ' — 100X TERMINAL';
+
+    // prev/next within the same category, following build order
+    const sibs = index.filter(p => p.category === post.category);
+    const i = sibs.findIndex(p => p.slug === post.slug);
+    const prev = i > 0 ? sibs[i - 1] : null;
+    const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : null;
+
+    const catLabel = post.category === 'weblog' && post.type
+      ? 'WEBLOG &middot; ' + esc(post.type) : esc(post.category);
+    const fileClass = post.category === 'weblog' && post.type === 'professional'
+      ? 't-file weblog pro-writing' : 't-file ' + esc(post.category);
+
+    main.innerHTML =
+      '<div class="' + fileClass + '"><span class="f-slug">FILE: ' + esc(post.slug) + ' &middot; </span><span class="cat">' + catLabel + '</span></div>' +
+      '<h1>' + esc(post.title) + '</h1>' +
+      (post.org ? '<div class="t-org">' + esc(post.org) + '</div>' : '') +
+      '<div class="t-meta">' + esc(post.date) + ' &middot; ' + esc(post.location) +
+        (post.tag ? ' &middot; ' + esc(post.tag) : '') + '</div>' +
+      (post.photos && post.photos.length ? '<div class="t-photo" id="tphoto"></div>' : '') +
+      '<div class="t-body">' + post.html + '</div>' +
+      '<nav class="t-nav">' +
+        (prev ? '<a href="post.html?p=' + encodeURIComponent(prev.slug) + '"><span class="lbl">&#8249; PREV</span>' + esc(prev.title) + '</a>' : '<span></span>') +
+        (next ? '<a class="next" href="post.html?p=' + encodeURIComponent(next.slug) + '"><span class="lbl">NEXT &#8250;</span>' + esc(next.title) + '</a>' : '') +
+      '</nav>';
+
+    if (post.photos && post.photos.length) buildSlideshow(document.getElementById('tphoto'), post.photos);
+  }).catch(() => fail('FILE NOT FOUND OR UNREADABLE: ' + slug));
+})();
+</script>
+</body>
+</html>

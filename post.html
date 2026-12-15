@@ -427,6 +427,16 @@
     main.innerHTML = '<div class="err">' + esc(msg) + '</div>';
   }
 
+  // Pre-rendered static page (/p/<slug>/): article HTML is already baked in
+  // for crawlers and first paint; only wire the slideshow and reading mode.
+  if (main.dataset.static === 'true') {
+    const tphoto = document.getElementById('tphoto');
+    if (tphoto && tphoto.dataset.photos) {
+      try { buildSlideshow(tphoto, JSON.parse(tphoto.dataset.photos)); } catch (_) {}
+    }
+    return;
+  }
+
   if (!slug) { fail('NO FILE SPECIFIED — USE post.html?p=&lt;slug&gt;'); return; }
 
   Promise.all([
