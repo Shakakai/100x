@@ -21,6 +21,30 @@
     "sortKey": 24323
   },
   {
+    "slug": "01-midnight-sun-drive",
+    "category": "weblog",
+    "type": "personal",
+    "title": "Midnight Sun Drive",
+    "date": "Jul 2026",
+    "location": "Reykjavik, Iceland",
+    "pin": "REYKJAVIK, ICELAND",
+    "lat": 64.15,
+    "lon": -21.94,
+    "org": null,
+    "url": null,
+    "photos": [
+      "https://picsum.photos/seed/iceland19a/900/500",
+      "https://picsum.photos/seed/iceland19b/900/500",
+      "https://picsum.photos/seed/iceland19c/900/500",
+      "https://picsum.photos/seed/iceland19d/900/500"
+    ],
+    "photo": "https://picsum.photos/seed/iceland19a/900/500",
+    "tag": null,
+    "excerpt": "Ten days circling the Ring Road — waterfalls you can walk behind, black sand beaches, and daylight that never ends.",
+    "preview": "<p>Ten days, one rental car, and roughly 1,300 kilometers of Route 1. The plan was loose: circle the island counterclockwise, sleep when the car stopped, and let the weather make all the real decisions. Iceland in June never gets dark, which destroys your sense of time in the best possible way — you stop asking \"what time is it\" and start asking \"is the light good,\" and the answer is always yes.</p>",
+    "sortKey": 24318
+  },
+  {
     "slug": "01-epistemix",
     "category": "professional",
     "type": null,
@@ -81,25 +105,6 @@
     "sortKey": 24279
   },
   {
-    "slug": "03-the-ancestral-detour",
-    "category": "weblog",
-    "type": "personal",
-    "title": "The Ancestral Detour",
-    "date": "Aug 2022",
-    "location": "Glenfarne, Ireland",
-    "pin": "GLENFARNE, IRELAND",
-    "lat": 54.28,
-    "lon": -7.99,
-    "org": null,
-    "url": null,
-    "photos": [],
-    "photo": null,
-    "tag": null,
-    "excerpt": "Chasing family history up the coast — a ruined ballroom, a pub session, and rain that arrived horizontally.",
-    "preview": "<p>This one started with a genealogy rabbit hole. A great-great-grandfather, a parish record, and a name on a shipping manifest pointed at County Leitrim — not the Ireland of tour buses, but a quiet green corner in the northwest that most people drive through on the way to somewhere else. So we went.</p>",
-    "sortKey": 24271
-  },
-  {
     "slug": "05-reef-and-ruins",
     "category": "weblog",
     "type": "personal",
@@ -138,30 +143,6 @@
     "excerpt": "Owned the technical and regulatory path to FDA clearance for a conversational AI delivering suicide risk assessment in emergency departments. HIPAA/HITECH rebuild; NIH and SAMHSA funded clinical trials.",
     "preview": null,
     "sortKey": 24244
-  },
-  {
-    "slug": "01-midnight-sun-drive",
-    "category": "weblog",
-    "type": "personal",
-    "title": "Midnight Sun Drive",
-    "date": "Jun 2019",
-    "location": "Reykjavik, Iceland",
-    "pin": "REYKJAVIK, ICELAND",
-    "lat": 64.15,
-    "lon": -21.94,
-    "org": null,
-    "url": null,
-    "photos": [
-      "https://picsum.photos/seed/iceland19a/900/500",
-      "https://picsum.photos/seed/iceland19b/900/500",
-      "https://picsum.photos/seed/iceland19c/900/500",
-      "https://picsum.photos/seed/iceland19d/900/500"
-    ],
-    "photo": "https://picsum.photos/seed/iceland19a/900/500",
-    "tag": null,
-    "excerpt": "Ten days circling the Ring Road — waterfalls you can walk behind, black sand beaches, and daylight that never ends.",
-    "preview": "<p>Ten days, one rental car, and roughly 1,300 kilometers of Route 1. The plan was loose: circle the island counterclockwise, sleep when the car stopped, and let the weather make all the real decisions. Iceland in June never gets dark, which destroys your sense of time in the best possible way — you stop asking \"what time is it\" and start asking \"is the light good,\" and the answer is always yes.</p>",
-    "sortKey": 24233
   },
   {
     "slug": "04-remarkably",
@@ -363,5 +344,24 @@
     "excerpt": "Computational biology concentration — where the biology and the code first collided.",
     "preview": null,
     "sortKey": 24060
+  },
+  {
+    "slug": "03-the-ancestral-detour",
+    "category": "weblog",
+    "type": "personal",
+    "title": "The Ancestral Detour",
+    "date": "Jun 1994",
+    "location": "Glenfarne, Ireland",
+    "pin": "GLENFARNE, IRELAND",
+    "lat": 54.28,
+    "lon": -7.99,
+    "org": null,
+    "url": null,
+    "photos": [],
+    "photo": null,
+    "tag": null,
+    "excerpt": "Chasing family history up the coast — a ruined ballroom, a pub session, and rain that arrived horizontally.",
+    "preview": "<p>This one started with a genealogy rabbit hole. A great-great-grandfather, a parish record, and a name on a shipping manifest pointed at County Leitrim — not the Ireland of tour buses, but a quiet green corner in the northwest that most people drive through on the way to somewhere else. So we went.</p>",
+    "sortKey": 23933
   }
 ]

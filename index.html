@@ -559,7 +559,7 @@
       <div class="list" id="panelList"></div>
     </div>
   </aside>
-  <div id="status">SYS.ONLINE <span class="dot">&#9679;</span> 11 CITIES LIVED <span class="dot2">&#9679;</span> 39 PLACES VISITED</div>
+  <div id="status">SYS.ONLINE <span class="dot">&#9679;</span> <span id="cityCount">11</span> CITIES LIVED <span class="dot2">&#9679;</span> <span id="visitedCount">40</span> PLACES VISITED</div>
   <div id="hint">DRAG TO ROTATE &#183; SCROLL TO ZOOM &#183; CLICK A PIN</div>
 </div>
 
@@ -635,7 +635,8 @@
     { name: 'AMSTERDAM, NETHERLANDS', lat: 52.37, lon: 4.90 },
     { name: 'MOSCOW, RUSSIA',      lat: 55.76,  lon: 37.62 },
     { name: 'KONA, BIG ISLAND, HI', lat: 19.64, lon: -156.00 },
-    { name: 'HONOLULU, OAHU, HI',   lat: 21.31, lon: -157.86 }
+    { name: 'HONOLULU, OAHU, HI',   lat: 21.31, lon: -157.86 },
+    { name: 'SANTIAGO, CHILE',      lat: -33.45, lon: -70.67 }
   ];
 
   // ---------- world tour ----------
@@ -644,7 +645,11 @@
   // cities follow resume dates; pins with a post use that post's date.
   // Edit dates here to true them up.
   const WORLD_TOUR = [
-    { pin: 'MADISON, CT',       date: '1998-08' },
+    { pin: 'MADISON, CT',       date: '1990-01' },
+    { pin: 'GLENFARNE, IRELAND', date: '1994-06' },
+    { pin: 'CANCUN, MEXICO',    date: '1998-04' },
+    { pin: 'KINGSTON, JAMAICA', date: '1998-04' },
+    { pin: 'GEORGE TOWN, CAYMAN ISLANDS', date: '1998-04' },
     { pin: 'WINSTON-SALEM, NC', date: '2001-09' },
     { pin: 'NEW YORK, NY',      date: '2005-07' },
     { pin: 'BOSTON, MA',        date: '2006-01' },
@@ -674,7 +679,6 @@
     { pin: 'SAN FRANCISCO, CA', date: '2011-05' },
     { pin: 'MONTREAL, CANADA',  date: '2012-07' },
     { pin: 'QUEBEC CITY, CANADA', date: '2012-07' },
-    { pin: 'CANCUN, MEXICO',    date: '2013-03' },
     { pin: 'HAMILTON, BERMUDA', date: '2014-06' },
     { pin: 'PUERTO VALLARTA, MEXICO', date: '2015-02' },
     { pin: 'ROME, ITALY',       date: '2015-09' },
@@ -685,15 +689,13 @@
     { pin: 'SEATTLE, WA',       date: '2018-01' },
     { pin: 'BALI, INDONESIA',   date: '2018-03' },
     { pin: 'GUATEMALA CITY, GUATEMALA', date: '2018-04' },
-    { pin: 'REYKJAVIK, ICELAND', date: '2019-06' },
-    { pin: 'KINGSTON, JAMAICA', date: '2019-06' },
+    { pin: 'REYKJAVIK, ICELAND', date: '2026-07' },
     { pin: 'ORANJESTAD, ARUBA', date: '2020-02' },
     { pin: 'BELMOPAN, BELIZE',  date: '2021-01' },
-    { pin: 'GEORGE TOWN, CAYMAN ISLANDS', date: '2021-12' },
-    { pin: 'GLENFARNE, IRELAND', date: '2022-08' },
     { pin: 'HONOLULU, OAHU, HI', date: '2022-06' },
     { pin: 'KONA, BIG ISLAND, HI', date: '2023-04' },
-    { pin: 'PITTSBURGH, PA',    date: '2025-03' }
+    { pin: 'PITTSBURGH, PA',    date: '2025-03' },
+    { pin: 'SANTIAGO, CHILE',   date: '2026-10' }
   ];
 
   // ---------- post data ----------
@@ -722,6 +724,30 @@
       "excerpt": "Data, brand, distribution, and software are all time in disguise. As AI collapses build cycles from years to weeks, the real question for founders and product leaders is where their calendar-time advantage comes from, and why hardware just got more interesting.",
       "preview": "<p>As AI systems get progressively smarter and more capable, a fundamental question keeps coming up with founders and product leaders: what durable strategy can a team put in place so what they are building survives the long haul? I keep arriving at a deceptively simple answer: the moat is time.</p>",
       "sortKey": 24323
+    },
+    {
+      "slug": "01-midnight-sun-drive",
+      "category": "weblog",
+      "type": "personal",
+      "title": "Midnight Sun Drive",
+      "date": "Jul 2026",
+      "location": "Reykjavik, Iceland",
+      "pin": "REYKJAVIK, ICELAND",
+      "lat": 64.15,
+      "lon": -21.94,
+      "org": null,
+      "url": null,
+      "photos": [
+        "https://picsum.photos/seed/iceland19a/900/500",
+        "https://picsum.photos/seed/iceland19b/900/500",
+        "https://picsum.photos/seed/iceland19c/900/500",
+        "https://picsum.photos/seed/iceland19d/900/500"
+      ],
+      "photo": "https://picsum.photos/seed/iceland19a/900/500",
+      "tag": null,
+      "excerpt": "Ten days circling the Ring Road — waterfalls you can walk behind, black sand beaches, and daylight that never ends.",
+      "preview": "<p>Ten days, one rental car, and roughly 1,300 kilometers of Route 1. The plan was loose: circle the island counterclockwise, sleep when the car stopped, and let the weather make all the real decisions. Iceland in June never gets dark, which destroys your sense of time in the best possible way — you stop asking \"what time is it\" and start asking \"is the light good,\" and the answer is always yes.</p>",
+      "sortKey": 24318
     },
     {
       "slug": "01-epistemix",
@@ -784,25 +810,6 @@
       "sortKey": 24279
     },
     {
-      "slug": "03-the-ancestral-detour",
-      "category": "weblog",
-      "type": "personal",
-      "title": "The Ancestral Detour",
-      "date": "Aug 2022",
-      "location": "Glenfarne, Ireland",
-      "pin": "GLENFARNE, IRELAND",
-      "lat": 54.28,
-      "lon": -7.99,
-      "org": null,
-      "url": null,
-      "photos": [],
-      "photo": null,
-      "tag": null,
-      "excerpt": "Chasing family history up the coast — a ruined ballroom, a pub session, and rain that arrived horizontally.",
-      "preview": "<p>This one started with a genealogy rabbit hole. A great-great-grandfather, a parish record, and a name on a shipping manifest pointed at County Leitrim — not the Ireland of tour buses, but a quiet green corner in the northwest that most people drive through on the way to somewhere else. So we went.</p>",
-      "sortKey": 24271
-    },
-    {
       "slug": "05-reef-and-ruins",
       "category": "weblog",
       "type": "personal",
@@ -841,30 +848,6 @@
       "excerpt": "Owned the technical and regulatory path to FDA clearance for a conversational AI delivering suicide risk assessment in emergency departments. HIPAA/HITECH rebuild; NIH and SAMHSA funded clinical trials.",
       "preview": null,
       "sortKey": 24244
-    },
-    {
-      "slug": "01-midnight-sun-drive",
-      "category": "weblog",
-      "type": "personal",
-      "title": "Midnight Sun Drive",
-      "date": "Jun 2019",
-      "location": "Reykjavik, Iceland",
-      "pin": "REYKJAVIK, ICELAND",
-      "lat": 64.15,
-      "lon": -21.94,
-      "org": null,
-      "url": null,
-      "photos": [
-        "https://picsum.photos/seed/iceland19a/900/500",
-        "https://picsum.photos/seed/iceland19b/900/500",
-        "https://picsum.photos/seed/iceland19c/900/500",
-        "https://picsum.photos/seed/iceland19d/900/500"
-      ],
-      "photo": "https://picsum.photos/seed/iceland19a/900/500",
-      "tag": null,
-      "excerpt": "Ten days circling the Ring Road — waterfalls you can walk behind, black sand beaches, and daylight that never ends.",
-      "preview": "<p>Ten days, one rental car, and roughly 1,300 kilometers of Route 1. The plan was loose: circle the island counterclockwise, sleep when the car stopped, and let the weather make all the real decisions. Iceland in June never gets dark, which destroys your sense of time in the best possible way — you stop asking \"what time is it\" and start asking \"is the light good,\" and the answer is always yes.</p>",
-      "sortKey": 24233
     },
     {
       "slug": "04-remarkably",
@@ -1066,6 +1049,25 @@
       "excerpt": "Computational biology concentration — where the biology and the code first collided.",
       "preview": null,
       "sortKey": 24060
+    },
+    {
+      "slug": "03-the-ancestral-detour",
+      "category": "weblog",
+      "type": "personal",
+      "title": "The Ancestral Detour",
+      "date": "Jun 1994",
+      "location": "Glenfarne, Ireland",
+      "pin": "GLENFARNE, IRELAND",
+      "lat": 54.28,
+      "lon": -7.99,
+      "org": null,
+      "url": null,
+      "photos": [],
+      "photo": null,
+      "tag": null,
+      "excerpt": "Chasing family history up the coast — a ruined ballroom, a pub session, and rain that arrived horizontally.",
+      "preview": "<p>This one started with a genealogy rabbit hole. A great-great-grandfather, a parish record, and a name on a shipping manifest pointed at County Leitrim — not the Ireland of tour buses, but a quiet green corner in the northwest that most people drive through on the way to somewhere else. So we went.</p>",
+      "sortKey": 23933
     }
   ];
   // __POSTS_DATA_END__
@@ -1784,6 +1786,8 @@
   const tourCount = document.getElementById('tourCount');
   const MONTHS_SHORT = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   const cityNames = new Set(CITIES.map(c => c.name));
+  document.getElementById('cityCount').textContent = CITIES.length;
+  document.getElementById('visitedCount').textContent = VISITED.length;
   let panelTab = 'weblog', weblogFilter = 'all', tourSort = 'asc', tourSelected = null, selected = null, cityFilter = null;
 
   function tourKey(dateStr) {

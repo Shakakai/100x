@@ -1,6 +1,6 @@
 ---
 title: The Ancestral Detour
-date: Aug 2022
+date: Jun 1994
 location: Glenfarne, Ireland
 pin: GLENFARNE, IRELAND
 lat: 54.28
