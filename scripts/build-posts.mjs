@@ -92,6 +92,12 @@ function firstText(body) {
   return p ? p.replace(/[*_`>\[\]]/g, '').trim().slice(0, 220) : '';
 }
 
+// first paragraph rendered as HTML — used by the globe modal for weblog posts
+function firstParagraphHtml(body) {
+  const p = body.split(/\n{2,}/).map(b => b.trim()).find(b => b && !/^(#|>|-)/.test(b));
+  return p ? '<p>' + mdInline(p.split('\n').map(l => l.trim()).join(' ')) + '</p>' : '';
+}
+
 // best-effort parse of free-form dates ("Mar 2025 — Present", "Jun 2019",
 // "Class of 2005") into a sortable key; lists render most-recent-first
 const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
@@ -166,6 +172,7 @@ function build() {
       photo: photos[0] || null, // list-card thumbnail
       tag: meta.tag || null,
       excerpt: meta.excerpt || firstText(body),
+      preview: cat === 'weblog' ? firstParagraphHtml(body) : null,
       sortKey: sortKeyOf(req(f, meta, 'date'))
     };
     records.push(rec);

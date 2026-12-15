@@ -398,6 +398,28 @@
   .d-term { color: #ff9f1c; border-bottom-color: rgba(255,159,28,.35); }
   .d-link:hover { color: #fff; text-shadow: 0 0 10px rgba(0,229,255,.9); border-bottom-color: #35e0ff; }
   .d-term:hover { color: #ffd9a0; text-shadow: 0 0 10px rgba(255,159,28,.9); border-bottom-color: #ff9f1c; }
+
+  /* weblog posts show only the opening paragraph + a jump to the terminal */
+  #detail.weblog-preview .d-body { overflow-y: visible; }
+  #detail.weblog-preview .d-body p { font-size: 13px; line-height: 1.78; color: rgba(191,239,255,.9); margin: 0; }
+  .d-ellipsis {
+    font-family: 'Orbitron', sans-serif; font-size: 20px; line-height: 1;
+    letter-spacing: 0.35em; color: rgba(53,224,255,.55);
+    margin: 2px 0 14px 4px; user-select: none;
+  }
+  #detail.weblog-preview .d-term {
+    display: block; margin: 0; padding: 12px 16px;
+    font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-align: center;
+    color: #35e0ff; border: 1px solid rgba(0,229,255,.65);
+    background: rgba(0,229,255,.08);
+    box-shadow: 0 0 14px rgba(0,229,255,.2), inset 0 0 12px rgba(0,229,255,.06);
+  }
+  #detail.weblog-preview .d-term:hover {
+    color: #eafcff; background: rgba(0,229,255,.18);
+    border-bottom-color: rgba(0,229,255,.65);
+    box-shadow: 0 0 22px rgba(0,229,255,.45), inset 0 0 14px rgba(0,229,255,.1);
+  }
   .d-nav { margin-top: 14px; display: flex; align-items: center; gap: 12px; }
   .d-nav button {
     background: none; border: 1px solid rgba(0,229,255,.4); color: #35e0ff;
@@ -584,6 +606,7 @@
       "photo": "images/blog/the-moat-is-time.png",
       "tag": "ESSAY",
       "excerpt": "Data, brand, distribution, and software are all time in disguise. As AI collapses build cycles from years to weeks, the real question for founders and product leaders is where their calendar-time advantage comes from — and why hardware just got more interesting.",
+      "preview": "<p>Every product eventually reaches the same quiet question: once the thing works, what actually protects it? I keep arriving at a deceptively simple answer: <strong>the moat is time</strong>.</p>",
       "sortKey": 24323
     },
     {
@@ -602,6 +625,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Own product strategy for an AI-powered simulation platform that turns business questions into petabyte-scale data science. Shipped an agentic AI data scientist and Populus, a Ray-based simulation engine handling 10PB workloads.",
+      "preview": null,
       "sortKey": 24302
     },
     {
@@ -620,6 +644,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Founded an AI product consultancy for Fortune 500s and venture-backed startups — LLM systems, voice and chat assistants, and clinical-grade patient communication automation with hard guardrails.",
+      "preview": null,
       "sortKey": 24283
     },
     {
@@ -641,6 +666,7 @@
       "photo": "https://picsum.photos/seed/kona23a/900/500",
       "tag": null,
       "excerpt": "Coffee farms on the volcano slope, manta rays after dark.",
+      "preview": "<p>The Big Island is five climate zones and a live volcano wearing a lei. A week based in Kona: coffee country on the slopes of Hualālai by day, and one of the strangest and best wildlife encounters of my life after dark.</p>",
       "sortKey": 24279
     },
     {
@@ -659,6 +685,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Chasing family history up the coast — a ruined ballroom, a pub session, and rain that arrived horizontally.",
+      "preview": "<p>This one started with a genealogy rabbit hole. A great-great-grandfather, a parish record, and a name on a shipping manifest pointed at County Leitrim — not the Ireland of tour buses, but a quiet green corner in the northwest that most people drive through on the way to somewhere else. So we went.</p>",
       "sortKey": 24271
     },
     {
@@ -679,6 +706,7 @@
       "photo": "https://picsum.photos/seed/belize21a/900/500",
       "tag": null,
       "excerpt": "Snorkeling the barrier reef by day, jungle lodges by night.",
+      "preview": "<p>Belize was the pandemic-era trip — planned twice, canceled once, finally taken in a window of negative tests and open borders. It split cleanly in two: the <strong>reef</strong> and the <strong>jungle</strong>, and both delivered.</p>",
       "sortKey": 24252
     },
     {
@@ -697,6 +725,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Owned the technical and regulatory path to FDA clearance for a conversational AI delivering suicide risk assessment in emergency departments. HIPAA/HITECH rebuild; NIH and SAMHSA funded clinical trials.",
+      "preview": null,
       "sortKey": 24244
     },
     {
@@ -720,6 +749,7 @@
       "photo": "https://picsum.photos/seed/iceland19a/900/500",
       "tag": null,
       "excerpt": "Ten days circling the Ring Road — waterfalls you can walk behind, black sand beaches, and daylight that never ends.",
+      "preview": "<p>Ten days, one rental car, and roughly 1,300 kilometers of Route 1. The plan was loose: circle the island counterclockwise, sleep when the car stopped, and let the weather make all the real decisions. Iceland in June never gets dark, which destroys your sense of time in the best possible way — you stop asking \"what time is it\" and start asking \"is the light good,\" and the answer is always yes.</p>",
       "sortKey": 24233
     },
     {
@@ -738,6 +768,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Built v1 of a multifamily real estate marketing analytics SaaS and grew it from zero to $1.2M ARR in nine months through data-driven product strategy.",
+      "preview": null,
       "sortKey": 24228
     },
     {
@@ -760,6 +791,7 @@
       "photo": "https://picsum.photos/seed/bali18a/900/500",
       "tag": null,
       "excerpt": "Scooters, rice terraces, and a ferry to Lombok for empty surf breaks.",
+      "preview": "<p>Two weeks, two islands, one increasingly confident scooter driver. Bali was the base — Ubud's green chaos, the cliffs of Uluwatu — and Lombok was the escape hatch, a ferry ride away and a decade behind in the best way.</p>",
       "sortKey": 24218
     },
     {
@@ -778,6 +810,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Architected the Microtask API on Node.js, AWS Lambda, and Elastic Beanstalk for a blockchain rewards platform; launched to 100K+ users in its first quarter.",
+      "preview": null,
       "sortKey": 24216
     },
     {
@@ -796,6 +829,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Tiny plastic stools, endless phở, and a train street that lived up to the name.",
+      "preview": "<p>Hanoi is not a city you ease into. You land, you step into the Old Quarter, and the scooter river immediately begins negotiating with your survival instincts. The technique, as everyone tells you and no one believes: <strong>walk slowly, keep a steady pace, and believe</strong>. The scooters do the rest. It works. It never stops feeling like it shouldn't.</p>",
       "sortKey": 24214
     },
     {
@@ -818,6 +852,7 @@
       "photo": "https://picsum.photos/seed/tokyo16a/900/500",
       "tag": null,
       "excerpt": "A week of izakayas, arcades, and getting happily lost between Shinjuku and Shimokitazawa.",
+      "preview": "<p>Tokyo had been on the list for a decade, and it still managed to be better than the version I'd built up in my head. A week split between the neon canyons of <strong>Shinjuku</strong>, the vintage shops of <strong>Shimokitazawa</strong>, and long, aimless walks that always seemed to end at a counter with eight seats and a vending machine for a maître d'.</p>",
       "sortKey": 24201
     },
     {
@@ -839,6 +874,7 @@
       "photo": "https://picsum.photos/seed/rome15a/900/500",
       "tag": null,
       "excerpt": "Caravaggio hunting by day, cacio e pepe by night.",
+      "preview": "<p>Rome is a layer cake of empires, and every corner is a museum nobody bothered to signpost. A week there isn't enough, but it's enough to develop opinions about pasta shapes and strong feelings about Baroque ceiling frescoes.</p>",
       "sortKey": 24188
     },
     {
@@ -857,6 +893,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Founded a native advertising platform serving Reddit, Imgur, and 9GAG — 10B+ requests a month on a Haskell core, ad serving 30% faster than Google DFP. Acquired by Chaotic Moon in 2013.",
+      "preview": null,
       "sortKey": 24136
     },
     {
@@ -875,6 +912,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Co-founded a mobile creative studio serving luxury brands across Asia Pacific. Sold the first $1M in services and built one of the first enterprise iOS apps, for Standard Chartered Bank.",
+      "preview": null,
       "sortKey": 24109
     },
     {
@@ -893,6 +931,7 @@
       "photo": null,
       "tag": null,
       "excerpt": "Ran product engineering for BizSphere, a sales enablement platform used by 50,000 IBM sellers. Architected its SPA and client-side state management years before those patterns were standard.",
+      "preview": null,
       "sortKey": 24089
     },
     {
@@ -911,6 +950,7 @@
       "photo": null,
       "tag": "EDUCATION",
       "excerpt": "Computational biology concentration — where the biology and the code first collided.",
+      "preview": null,
       "sortKey": 24060
     }
   ];
@@ -1804,7 +1844,10 @@
       dPhoto.style.display = 'none';
       dPhoto.innerHTML = '';
     }
+    const isWeblog = post.category === 'weblog';
+    detail.classList.toggle('weblog-preview', isWeblog);
     dTerm.href = 'post.html?p=' + encodeURIComponent(post.slug);
+    dTerm.innerHTML = isWeblog ? 'READ IN CONTENT TERMINAL &#8599;' : 'OPEN IN TERMINAL &#8599;';
     if (post.url) {
       dLink.style.display = '';
       dLink.href = post.url;
@@ -1814,9 +1857,14 @@
       dNav.style.display = '';
       dCount.textContent = (detailSibs.indexOf(post) + 1) + ' / ' + detailSibs.length + ' AT THIS PIN';
     } else dNav.style.display = 'none';
-    dBody.innerHTML = '<p class="loading">LOADING TRANSMISSION&#8230;</p>';
     dBody.scrollTop = 0;
-    loadPost(post.slug).then(html => { if (detailPost === post) dBody.innerHTML = html; });
+    if (isWeblog) {
+      dBody.innerHTML = (post.preview || '<p>' + esc(post.excerpt) + '</p>') +
+        '<div class="d-ellipsis" aria-hidden="true">&#8230;</div>';
+    } else {
+      dBody.innerHTML = '<p class="loading">LOADING TRANSMISSION&#8230;</p>';
+      loadPost(post.slug).then(html => { if (detailPost === post) dBody.innerHTML = html; });
+    }
 
     // expand out from the pin's screen position
     const pt = pinScreenPt(post.pin);
