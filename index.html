@@ -176,9 +176,58 @@
   }
   #panel[data-tab="professional"] { --accent: #ff9f1c; }
   #panel[data-tab="weblog"] { --accent: #40ff66; }
+  #panel[data-tab="worldtour"] { --accent: #35e0ff; }
 
   /* weblog writing-type filter (All / Professional / Personal) */
-  #panel[data-tab="professional"] .filter-bar { display: none; }
+  #panel:not([data-tab="weblog"]) .filter-bar { display: none; }
+  #panel:not([data-tab="worldtour"]) .tour-bar { display: none; }
+  .tour-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 9px 14px;
+    background: rgba(0,20,32,.5);
+    border-bottom: 1px solid rgba(0,229,255,.25);
+  }
+  .tour-bar .filter-btn { flex: 0 1 auto; padding: 5px 10px; }
+  .tour-bar .filter-btn.active {
+    color: #35e0ff; border-color: rgba(0,229,255,.75);
+    background: rgba(0,229,255,.1); text-shadow: 0 0 6px rgba(0,229,255,.7);
+  }
+  .tour-count {
+    margin-left: auto; font-size: 8px; letter-spacing: 0.24em;
+    color: rgba(191,239,255,.45); white-space: nowrap;
+  }
+  .tour-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    width: 100%; text-align: left; cursor: pointer;
+    background: rgba(0,30,45,.22); border: 1px solid rgba(0,229,255,.18);
+    padding: 10px 14px; margin-bottom: 8px;
+    font-family: inherit; color: inherit;
+    transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .tour-item:hover, .tour-item:focus-visible {
+    border-color: rgba(0,229,255,.65); background: rgba(0,229,255,.07); outline: none;
+  }
+  .tour-item.active {
+    border-color: #35e0ff; background: rgba(0,229,255,.09);
+    box-shadow: 0 0 14px rgba(0,229,255,.22);
+  }
+  .tour-place { min-width: 0; }
+  .tour-name {
+    font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; color: #eafcff; text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .tour-sub {
+    margin-top: 4px; font-size: 8px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(191,239,255,.45);
+  }
+  .tour-sub .lived { color: rgba(255,159,28,.85); }
+  .tour-sub .visited { color: rgba(64,255,102,.8); }
+  .tour-sub .has-post { color: #35e0ff; }
+  .tour-date {
+    flex-shrink: 0; font-size: 11px; letter-spacing: 0.14em;
+    color: #35e0ff; text-shadow: 0 0 6px rgba(0,229,255,.4); white-space: nowrap;
+  }
   .filter-bar {
     display: flex; align-items: center; gap: 6px;
     padding: 9px 14px;
@@ -261,10 +310,10 @@
   #panel .tabs { display: flex; border-bottom: 1px solid rgba(0,229,255,.35); }
   #panel .tab {
     flex: 1; background: none; border: none; cursor: pointer;
-    font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.28em; color: rgba(53,224,255,.45);
-    padding: 15px 6px 13px; border-bottom: 2px solid transparent;
-    transition: all .18s ease;
+    font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.13em; color: rgba(53,224,255,.45);
+    padding: 15px 4px 13px; border-bottom: 2px solid transparent;
+    transition: all .18s ease; white-space: nowrap;
   }
   #panel .tab:hover { color: rgba(53,224,255,.85); }
   #panel .tab.active {
@@ -493,12 +542,19 @@
       <div class="tabs">
         <button class="tab" data-tab="professional">PROFESSIONAL</button>
         <button class="tab active" data-tab="weblog">WEBLOG</button>
+        <button class="tab" data-tab="worldtour">WORLD TOUR</button>
       </div>
       <div class="filter-bar" id="weblogFilter" role="group" aria-label="Filter weblog posts">
         <span class="filter-label">SHOW:</span>
         <button class="filter-btn active" data-filter="all">ALL</button>
         <button class="filter-btn" data-filter="professional">PROFESSIONAL</button>
         <button class="filter-btn" data-filter="personal">PERSONAL</button>
+      </div>
+      <div class="tour-bar" id="tourSort" role="group" aria-label="Sort world tour chronologically">
+        <span class="filter-label">SORT:</span>
+        <button class="filter-btn active" data-sort="asc">OLDEST &#8593;</button>
+        <button class="filter-btn" data-sort="desc">NEWEST &#8595;</button>
+        <span class="tour-count" id="tourCount"></span>
       </div>
       <div class="list" id="panelList"></div>
     </div>
@@ -580,6 +636,64 @@
     { name: 'MOSCOW, RUSSIA',      lat: 55.76,  lon: 37.62 },
     { name: 'KONA, BIG ISLAND, HI', lat: 19.64, lon: -156.00 },
     { name: 'HONOLULU, OAHU, HI',   lat: 21.31, lon: -157.86 }
+  ];
+
+  // ---------- world tour ----------
+  // Month + year ('YYYY-MM') for every lived/worked city and visited pin.
+  // Asia/Europe hops are concentrated in 2006–2011 (China years); lived/work
+  // cities follow resume dates; pins with a post use that post's date.
+  // Edit dates here to true them up.
+  const WORLD_TOUR = [
+    { pin: 'MADISON, CT',       date: '1998-08' },
+    { pin: 'WINSTON-SALEM, NC', date: '2001-09' },
+    { pin: 'NEW YORK, NY',      date: '2005-07' },
+    { pin: 'BOSTON, MA',        date: '2006-01' },
+    { pin: 'LONDON, ENGLAND',   date: '2006-05' },
+    { pin: 'PARIS, FRANCE',     date: '2006-05' },
+    { pin: 'SEOUL, SOUTH KOREA', date: '2007-04' },
+    { pin: 'SHANGHAI, CN',      date: '2007-06' },
+    { pin: 'BRUSSELS, BELGIUM', date: '2007-09' },
+    { pin: 'AMSTERDAM, NETHERLANDS', date: '2007-09' },
+    { pin: 'BANGKOK, THAILAND', date: '2007-10' },
+    { pin: 'VIENTIANE, LAOS',   date: '2007-10' },
+    { pin: 'KUALA LUMPUR, MALAYSIA', date: '2008-01' },
+    { pin: 'MANILA, PHILIPPINES', date: '2008-03' },
+    { pin: 'SINGAPORE, SG',     date: '2008-03' },
+    { pin: 'BERLIN, GERMANY',   date: '2008-06' },
+    { pin: 'MUNICH, GERMANY',   date: '2008-06' },
+    { pin: 'PRAGUE, CZECH REPUBLIC', date: '2008-06' },
+    { pin: 'LOMBOK, INDONESIA', date: '2008-08' },
+    { pin: 'NEW DELHI, INDIA',  date: '2009-02' },
+    { pin: 'ABU DHABI, UNITED ARAB EMIRATES', date: '2009-02' },
+    { pin: 'MOSCOW, RUSSIA',    date: '2009-05' },
+    { pin: 'HAMBURG, DE',       date: '2009-06' },
+    { pin: 'MADRID, SPAIN',     date: '2009-10' },
+    { pin: 'SYDNEY, AUSTRALIA', date: '2010-04' },
+    { pin: 'VIENNA, AUSTRIA',   date: '2010-06' },
+    { pin: 'BELFAST, NORTHERN IRELAND', date: '2010-09' },
+    { pin: 'SAN FRANCISCO, CA', date: '2011-05' },
+    { pin: 'MONTREAL, CANADA',  date: '2012-07' },
+    { pin: 'QUEBEC CITY, CANADA', date: '2012-07' },
+    { pin: 'CANCUN, MEXICO',    date: '2013-03' },
+    { pin: 'HAMILTON, BERMUDA', date: '2014-06' },
+    { pin: 'PUERTO VALLARTA, MEXICO', date: '2015-02' },
+    { pin: 'ROME, ITALY',       date: '2015-09' },
+    { pin: 'VANCOUVER, CANADA', date: '2016-08' },
+    { pin: 'TOKYO, JAPAN',      date: '2016-10' },
+    { pin: 'AUSTIN, TX',        date: '2017-03' },
+    { pin: 'HANOI, VIETNAM',    date: '2017-11' },
+    { pin: 'SEATTLE, WA',       date: '2018-01' },
+    { pin: 'BALI, INDONESIA',   date: '2018-03' },
+    { pin: 'GUATEMALA CITY, GUATEMALA', date: '2018-04' },
+    { pin: 'REYKJAVIK, ICELAND', date: '2019-06' },
+    { pin: 'KINGSTON, JAMAICA', date: '2019-06' },
+    { pin: 'ORANJESTAD, ARUBA', date: '2020-02' },
+    { pin: 'BELMOPAN, BELIZE',  date: '2021-01' },
+    { pin: 'GEORGE TOWN, CAYMAN ISLANDS', date: '2021-12' },
+    { pin: 'GLENFARNE, IRELAND', date: '2022-08' },
+    { pin: 'HONOLULU, OAHU, HI', date: '2022-06' },
+    { pin: 'KONA, BIG ISLAND, HI', date: '2023-04' },
+    { pin: 'PITTSBURGH, PA',    date: '2025-03' }
   ];
 
   // ---------- post data ----------
@@ -1664,10 +1778,64 @@
   requestAnimationFrame(frame);
 
   // ---------- explore panel ----------
-  const ACCENT = { professional: COL_MARKER, weblog: COL_VISIT };
+  const ACCENT = { professional: COL_MARKER, weblog: COL_VISIT, worldtour: COL_MARKER };
   const panel = document.getElementById('panel');
   const panelList = document.getElementById('panelList');
-  let panelTab = 'weblog', weblogFilter = 'all', selected = null, cityFilter = null;
+  const tourCount = document.getElementById('tourCount');
+  const MONTHS_SHORT = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const cityNames = new Set(CITIES.map(c => c.name));
+  let panelTab = 'weblog', weblogFilter = 'all', tourSort = 'asc', tourSelected = null, selected = null, cityFilter = null;
+
+  function tourKey(dateStr) {
+    const m = /^(\d{4})-(\d{2})$/.exec(dateStr);
+    return m ? (+m[1]) * 12 + (+m[2] - 1) : 0;
+  }
+  function tourLabel(dateStr) {
+    const m = /^(\d{4})-(\d{2})$/.exec(dateStr);
+    return m ? MONTHS_SHORT[+m[2] - 1] + ' ' + m[1] : dateStr;
+  }
+  function selectTourStop(stop) {
+    tourSelected = stop.name;
+    renderList();
+    const linked = POSTS.find(p => p.pin === stop.name);
+    if (linked) {
+      selectItem(linked);
+    } else {
+      closeDetail();
+      flyTo(stop, stop.lived ? COL_MARKER : COL_VISIT, stop.name);
+    }
+  }
+  function renderTourList() {
+    panelList.innerHTML = '';
+    let stops = WORLD_TOUR.map(t => {
+      const place = CITIES.find(c => c.name === t.pin) || VISITED.find(v => v.name === t.pin);
+      return place ? { ...place, date: t.date, lived: cityNames.has(t.pin), postCount: POSTS.filter(p => p.pin === t.pin).length } : null;
+    }).filter(Boolean);
+    stops.sort((a, b) => tourSort === 'asc' ? tourKey(a.date) - tourKey(b.date) : tourKey(b.date) - tourKey(a.date));
+    tourCount.textContent = stops.length + ' PLACES';
+    if (cityFilter) {
+      stops = stops.filter(s => s.name === cityFilter);
+      const head = document.createElement('button');
+      head.className = 'listhead';
+      head.innerHTML = '<span>PIN: ' + esc(cityFilter) + '</span><span class="clear">&times; CLEAR</span>';
+      head.addEventListener('click', () => { cityFilter = null; stickyName = null; renderList(); });
+      panelList.appendChild(head);
+    }
+    stops.forEach(stop => {
+      const el = document.createElement('div');
+      el.className = 'tour-item' + (tourSelected === stop.name ? ' active' : '');
+      el.setAttribute('role', 'button');
+      el.tabIndex = 0;
+      const kind = stop.lived ? '<span class="lived">LIVED / WORK</span>' : '<span class="visited">VISITED</span>';
+      const postTag = stop.postCount ? ' &middot; <span class="has-post">' + (stop.postCount > 1 ? stop.postCount + ' POSTS' : 'POST') + ' &#8599;</span>' : '';
+      el.innerHTML = '<div class="tour-place"><div class="tour-name">' + esc(stop.name) + '</div>' +
+        '<div class="tour-sub">' + kind + postTag + '</div></div>' +
+        '<div class="tour-date">' + esc(tourLabel(stop.date)) + '</div>';
+      el.addEventListener('click', () => selectTourStop(stop));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter') selectTourStop(stop); });
+      panelList.appendChild(el);
+    });
+  }
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
@@ -1689,6 +1857,8 @@
   }
 
   function renderList() {
+    if (panelTab === 'worldtour') { renderTourList(); return; }
+    tourSelected = null;
     panelList.innerHTML = '';
     let items = POSTS.filter(p => p.category === panelTab);
     if (panelTab === 'weblog' && weblogFilter !== 'all') {
@@ -1741,6 +1911,14 @@
     btn.addEventListener('click', () => {
       weblogFilter = btn.dataset.filter;
       document.querySelectorAll('#weblogFilter .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderList();
+    });
+  });
+
+  document.getElementById('tourSort').querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      tourSort = btn.dataset.sort;
+      document.querySelectorAll('#tourSort .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
       renderList();
     });
   });
