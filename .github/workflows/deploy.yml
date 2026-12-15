@@ -30,5 +30,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # Allow GitHub's artifact metadata to propagate before deploy-pages queries it
+      - name: Wait for artifact propagation
+        run: sleep 5
       - id: deployment
         uses: actions/deploy-pages@v4
