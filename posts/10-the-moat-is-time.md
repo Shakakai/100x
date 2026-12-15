@@ -13,7 +13,7 @@ tag: ESSAY
 excerpt: Data, brand, distribution, and software are all time in disguise. As AI collapses build cycles from years to weeks, the real question for founders and product leaders is where their calendar-time advantage comes from, and why hardware just got more interesting.
 ---
 
-As AI systems get progressively smarter and more capable, a fundamental question keeps coming up with founders and product leaders: which product moats will persist in this new reality? Beneath the model releases and demos, everyone is grappling with the same problem. What durable strategy can a team put in place so what they are building survives the long haul? I keep arriving at a deceptively simple answer: the moat is time.
+As AI systems get progressively smarter and more capable, a fundamental question keeps coming up with founders and product leaders: what durable strategy can a team put in place so what they are building survives the long haul? I keep arriving at a deceptively simple answer: the moat is time.
 
 I mean calendar time first: the months or years between when a competitor starts building and when they can credibly compete, along with the concentrated human effort packed into those months. AI changes the urgency of the question, not its underlying logic. Every defensibility story is ultimately a story about how much elapsed time a rival must spend to catch up.
 
