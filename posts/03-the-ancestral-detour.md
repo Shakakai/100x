@@ -5,7 +5,8 @@ location: Glenfarne, Ireland
 pin: GLENFARNE, IRELAND
 lat: 54.28
 lon: -7.99
-category: personal
+category: weblog
+type: personal
 excerpt: Chasing family history up the coast — a ruined ballroom, a pub session, and rain that arrived horizontally.
 ---
 

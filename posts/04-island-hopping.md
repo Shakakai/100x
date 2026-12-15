@@ -5,7 +5,8 @@ location: Bali, Indonesia
 pin: BALI, INDONESIA
 lat: -8.41
 lon: 115.19
-category: personal
+category: weblog
+type: personal
 photos:
   - https://picsum.photos/seed/bali18a/900/500
   - https://picsum.photos/seed/bali18b/900/500

@@ -5,7 +5,8 @@ location: Hanoi, Vietnam
 pin: HANOI, VIETNAM
 lat: 21.03
 lon: 105.85
-category: personal
+category: weblog
+type: personal
 excerpt: Tiny plastic stools, endless phở, and a train street that lived up to the name.
 ---
 

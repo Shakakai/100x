@@ -59,16 +59,16 @@
   #playBtn {
     pointer-events: auto;
     width: 38px; height: 38px;
-    font-family: 'Share Tech Mono', ui-monospace, monospace;
-    font-size: 13px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0;
     color: #35e0ff; background: rgba(0, 40, 60, 0.25);
     border: 1px solid rgba(0,229,255,.7);
-    padding: 12px 15px;
     cursor: pointer;
     text-shadow: 0 0 8px rgba(0,229,255,.8);
     box-shadow: 0 0 12px rgba(0,229,255,.35), inset 0 0 12px rgba(0,229,255,.12);
     transition: all .2s ease;
   }
+  #playBtn svg { width: 14px; height: 14px; display: block; filter: drop-shadow(0 0 3px rgba(0,229,255,.8)); }
   #playBtn:hover {
     background: rgba(0,229,255,.15);
     box-shadow: 0 0 24px rgba(0,229,255,.6), inset 0 0 18px rgba(0,229,255,.25);
@@ -175,7 +175,46 @@
     padding: 140px 0 60px 0;
   }
   #panel[data-tab="professional"] { --accent: #ff9f1c; }
-  #panel[data-tab="personal"] { --accent: #40ff66; }
+  #panel[data-tab="weblog"] { --accent: #40ff66; }
+
+  /* weblog writing-type filter (All / Professional / Personal) */
+  #panel[data-tab="professional"] .filter-bar { display: none; }
+  .filter-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 9px 14px;
+    background: rgba(0,20,32,.5);
+    border-bottom: 1px solid rgba(0,229,255,.25);
+  }
+  .filter-label {
+    font-size: 8px; letter-spacing: 0.3em; color: rgba(191,239,255,.45);
+    margin-right: 4px; user-select: none;
+  }
+  .filter-btn {
+    flex: 1; font-family: 'Share Tech Mono', monospace; font-size: 9px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 5px 6px; cursor: pointer;
+    color: rgba(191,239,255,.65); background: rgba(0,30,45,.3);
+    border: 1px solid rgba(0,229,255,.28);
+    transition: all .15s ease;
+  }
+  .filter-btn:hover { color: #eafcff; border-color: rgba(0,229,255,.7); box-shadow: 0 0 8px rgba(0,229,255,.2); }
+  .filter-btn.active {
+    color: #40ff66; border-color: rgba(64,255,102,.7);
+    background: rgba(64,255,102,.08); text-shadow: 0 0 6px rgba(64,255,102,.7);
+    box-shadow: inset 0 0 10px rgba(64,255,102,.06);
+  }
+  .filter-btn.active[data-filter="professional"] {
+    color: #ff9f1c; border-color: rgba(255,159,28,.7);
+    background: rgba(255,159,28,.08); text-shadow: 0 0 6px rgba(255,159,28,.7);
+    box-shadow: inset 0 0 10px rgba(255,159,28,.06);
+  }
+  .card .meta .wtype { letter-spacing: 0.18em; }
+  .card .meta .wtype.professional { color: rgba(255,159,28,.85); }
+  .card .meta .wtype.personal { color: rgba(64,255,102,.8); }
+  .empty-state {
+    font-size: 10px; letter-spacing: 0.2em; color: rgba(191,239,255,.4);
+    padding: 22px 8px; text-align: center;
+  }
   /* city filter chip shown at the top of the list while filtered */
   .listhead {
     display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
@@ -198,6 +237,8 @@
   }
   #zoomCtl button {
     width: 38px; height: 38px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0;
     font-family: 'Share Tech Mono', monospace; font-size: 20px; line-height: 1;
     color: #35e0ff; background: rgba(0, 40, 60, 0.25);
     border: 1px solid rgba(0,229,255,.7); cursor: pointer;
@@ -421,15 +462,21 @@
   </header>
   <button id="contactBtn">CONTACT</button>
   <div id="zoomCtl">
-    <button id="playBtn" aria-label="Pause rotation">&#10074;&#10074;</button>
+    <button id="playBtn" aria-label="Pause rotation"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="0.5"/><rect x="8.3" y="2" width="3.2" height="10" rx="0.5"/></svg></button>
     <button id="zoomIn" aria-label="Zoom in">+</button>
     <button id="zoomOut" aria-label="Zoom out">&minus;</button>
   </div>
-  <aside id="panel" data-tab="personal" aria-label="Posts">
+  <aside id="panel" data-tab="weblog" aria-label="Posts">
     <div class="inner">
       <div class="tabs">
         <button class="tab" data-tab="professional">PROFESSIONAL</button>
-        <button class="tab active" data-tab="personal">PERSONAL</button>
+        <button class="tab active" data-tab="weblog">WEBLOG</button>
+      </div>
+      <div class="filter-bar" id="weblogFilter" role="group" aria-label="Filter weblog posts">
+        <span class="filter-label">SHOW:</span>
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="professional">PROFESSIONAL</button>
+        <button class="filter-btn" data-filter="personal">PERSONAL</button>
       </div>
       <div class="list" id="panelList"></div>
     </div>
@@ -520,8 +567,29 @@
   // __POSTS_DATA_START__
   const POSTS = [
     {
+      "slug": "10-the-moat-is-time",
+      "category": "weblog",
+      "type": "professional",
+      "title": "The Moat Is Time",
+      "date": "Dec 2026",
+      "location": "Pittsburgh, PA",
+      "pin": "PITTSBURGH, PA",
+      "lat": 40.44,
+      "lon": -80,
+      "org": null,
+      "url": null,
+      "photos": [
+        "images/blog/the-moat-is-time.png"
+      ],
+      "photo": "images/blog/the-moat-is-time.png",
+      "tag": "ESSAY",
+      "excerpt": "Data, brand, distribution, and software are all time in disguise. As AI collapses build cycles from years to weeks, the real question for founders and product leaders is where their calendar-time advantage comes from — and why hardware just got more interesting.",
+      "sortKey": 24323
+    },
+    {
       "slug": "01-epistemix",
       "category": "professional",
+      "type": null,
       "title": "Chief Product Officer",
       "date": "Mar 2025 — Present",
       "location": "Pittsburgh, PA",
@@ -539,6 +607,7 @@
     {
       "slug": "02-100x-ai-consulting",
       "category": "professional",
+      "type": null,
       "title": "Founder / Fractional Chief AI Officer",
       "date": "Aug 2023 — Mar 2025",
       "location": "Seattle, WA",
@@ -555,7 +624,8 @@
     },
     {
       "slug": "08-volcano-coffee-run",
-      "category": "personal",
+      "category": "weblog",
+      "type": "personal",
       "title": "Volcano Coffee Run",
       "date": "Apr 2023",
       "location": "Kona, Big Island, HI",
@@ -575,7 +645,8 @@
     },
     {
       "slug": "03-the-ancestral-detour",
-      "category": "personal",
+      "category": "weblog",
+      "type": "personal",
       "title": "The Ancestral Detour",
       "date": "Aug 2022",
       "location": "Glenfarne, Ireland",
@@ -592,7 +663,8 @@
     },
     {
       "slug": "05-reef-and-ruins",
-      "category": "personal",
+      "category": "weblog",
+      "type": "personal",
       "title": "Reef & Ruins",
       "date": "Jan 2021",
       "location": "Belmopan, Belize",
@@ -612,6 +684,7 @@
     {
       "slug": "03-jaspr-health",
       "category": "professional",
+      "type": null,
       "title": "Chief Technology Officer",
       "date": "May 2020 — Aug 2023",
       "location": "Seattle, WA",
@@ -628,7 +701,8 @@
     },
     {
       "slug": "01-midnight-sun-drive",
-      "category": "personal",
+      "category": "weblog",
+      "type": "personal",
       "title": "Midnight Sun Drive",
       "date": "Jun 2019",
       "location": "Reykjavik, Iceland",
@@ -651,6 +725,7 @@
     {
       "slug": "04-remarkably",
       "category": "professional",
+      "type": null,
       "title": "Chief Technology Officer",
       "date": "Jan 2019 — Mar 2020",
       "location": "Seattle, WA",
@@ -667,7 +742,8 @@
     },
     {
       "slug": "04-island-hopping",
-      "category": "personal",
+      "category": "weblog",
+      "type": "personal",
       "title": "Island Hopping",
       "date": "Mar 2018",
       "location": "Bali, Indonesia",
@@ -689,6 +765,7 @@
     {
       "slug": "05-stormx",
       "category": "professional",
+      "type": null,
       "title": "AdTech Consultant",
       "date": "Jan 2018 — Dec 2018",
       "location": "Seattle, WA",
@@ -705,7 +782,8 @@
     },
     {
       "slug": "07-street-food-diplomacy",
-      "category": "personal",
+      "category": "weblog",
+      "type": "personal",
       "title": "Street Food Diplomacy",
       "date": "Nov 2017",
       "location": "Hanoi, Vietnam",
@@ -722,7 +800,8 @@
     },
     {
       "slug": "02-neon-and-ramen",
-      "category": "personal",
+      "category": "weblog",
+      "type": "personal",
       "title": "Neon & Ramen",
       "date": "Oct 2016",
       "location": "Tokyo, Japan",
@@ -743,7 +822,8 @@
     },
     {
       "slug": "06-when-in-rome",
-      "category": "personal",
+      "category": "weblog",
+      "type": "personal",
       "title": "When in Rome",
       "date": "Sep 2015",
       "location": "Rome, Italy",
@@ -764,6 +844,7 @@
     {
       "slug": "06-thoughtleadr",
       "category": "professional",
+      "type": null,
       "title": "Founder / Chief Product Officer",
       "date": "May 2011 — Nov 2018",
       "location": "San Francisco, CA",
@@ -781,6 +862,7 @@
     {
       "slug": "07-reigndesign",
       "category": "professional",
+      "type": null,
       "title": "Founder / Head of Technology",
       "date": "Feb 2009 — Mar 2011",
       "location": "Shanghai, China",
@@ -798,6 +880,7 @@
     {
       "slug": "08-ibm",
       "category": "professional",
+      "type": null,
       "title": "Software Engineer",
       "date": "Jun 2007 — Feb 2009",
       "location": "Shanghai, China",
@@ -815,6 +898,7 @@
     {
       "slug": "09-wake-forest",
       "category": "professional",
+      "type": null,
       "title": "B.A. Biology & Economics",
       "date": "Class of 2005",
       "location": "Winston-Salem, NC",
@@ -1248,9 +1332,11 @@
   });
 
   const playBtn = document.getElementById('playBtn');
+  const PAUSE_SVG = '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="0.5"/><rect x="8.3" y="2" width="3.2" height="10" rx="0.5"/></svg>';
+  const PLAY_SVG = '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.5 1.8 L12 7 L3.5 12.2 Z"/></svg>';
   playBtn.addEventListener('click', () => {
     paused = !paused;
-    playBtn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+    playBtn.innerHTML = paused ? PLAY_SVG : PAUSE_SVG;
     playBtn.setAttribute('aria-label', paused ? 'Play rotation' : 'Pause rotation');
   });
 
@@ -1538,18 +1624,21 @@
   requestAnimationFrame(frame);
 
   // ---------- explore panel ----------
-  const ACCENT = { professional: COL_MARKER, personal: COL_VISIT };
+  const ACCENT = { professional: COL_MARKER, weblog: COL_VISIT };
   const panel = document.getElementById('panel');
   const panelList = document.getElementById('panelList');
-  let panelTab = 'personal', selected = null, cityFilter = null;
+  let panelTab = 'weblog', weblogFilter = 'all', selected = null, cityFilter = null;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
   function cardHTML(tab, it) {
-    const meta = esc(it.date) + ' &middot; ' + esc(it.location) + (it.tag ? ' &middot; ' + esc(it.tag) : '');
+    const typeLabel = tab === 'weblog' && it.type
+      ? ' &middot; <span class="wtype ' + esc(it.type) + '">' + (it.type === 'professional' ? 'PRO WRITING' : 'PERSONAL') + '</span>'
+      : '';
+    const meta = esc(it.date) + ' &middot; ' + esc(it.location) + typeLabel + (it.tag ? ' &middot; ' + esc(it.tag) : '');
     const org = it.org ? '<div class="org">' + esc(it.org) + '</div>' : '';
     const link = it.url ? '<a class="link" href="' + esc(it.url) + '" target="_blank" rel="noopener">VISIT ' + esc((it.org || it.location).toUpperCase()) + ' &#8599;</a>' : '';
-    const photo = tab === 'personal'
+    const photo = tab === 'weblog'
       ? (it.photo
         ? '<div class="photo"><img src="' + esc(it.photo) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'empty\');this.parentNode.innerHTML=\'<span>PHOTO PENDING</span>\'"></div>'
         : '<div class="photo empty"><span>PHOTO PENDING</span></div>')
@@ -1562,6 +1651,9 @@
   function renderList() {
     panelList.innerHTML = '';
     let items = POSTS.filter(p => p.category === panelTab);
+    if (panelTab === 'weblog' && weblogFilter !== 'all') {
+      items = items.filter(p => p.type === weblogFilter);
+    }
     if (cityFilter) {
       items = items.filter(p => p.pin === cityFilter);
       const head = document.createElement('button');
@@ -1569,6 +1661,12 @@
       head.innerHTML = '<span>FILTER: ' + esc(cityFilter) + '</span><span class="clear">&times; CLEAR</span>';
       head.addEventListener('click', () => { cityFilter = null; stickyName = null; renderList(); });
       panelList.appendChild(head);
+    }
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = 'NO POSTS MATCH THIS FILTER';
+      panelList.appendChild(empty);
     }
     items.forEach(it => {
       const el = document.createElement('div');
@@ -1595,6 +1693,14 @@
       panelTab = btn.dataset.tab;
       panel.dataset.tab = panelTab;
       panel.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === panelTab));
+      renderList();
+    });
+  });
+
+  document.getElementById('weblogFilter').querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      weblogFilter = btn.dataset.filter;
+      document.querySelectorAll('#weblogFilter .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
       renderList();
     });
   });

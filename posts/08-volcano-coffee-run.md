@@ -5,7 +5,8 @@ location: Kona, Big Island, HI
 pin: KONA, BIG ISLAND, HI
 lat: 19.64
 lon: -156.00
-category: personal
+category: weblog
+type: personal
 photos:
   - https://picsum.photos/seed/kona23a/900/500
   - https://picsum.photos/seed/kona23b/900/500

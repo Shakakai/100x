@@ -5,7 +5,8 @@ location: Belmopan, Belize
 pin: BELMOPAN, BELIZE
 lat: 17.25
 lon: -88.77
-category: personal
+category: weblog
+type: personal
 photos:
   - https://picsum.photos/seed/belize21a/900/500
 excerpt: Snorkeling the barrier reef by day, jungle lodges by night.

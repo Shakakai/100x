@@ -11,8 +11,10 @@
 //   date      (required)  free-form display string, e.g. "Mar 2025 — Present"
 //   location  (required)  display string, e.g. "Pittsburgh, PA"
 //   lat, lon  (required)  globe coordinates
-//   category  (required)  "professional" or "personal" — drives the tab,
-//                         accent color, and pin mapping
+//   category  (required)  "professional" (resume) or "weblog" — drives the
+//                         top-level tab, accent color, and pin mapping
+//   type      (weblog)    "professional" or "personal" — sub-filter inside
+//                         the Weblog tab (defaults to "personal")
 //   photos    (optional)  YAML list (or single value, or legacy `photo:` key);
 //                         0 photos -> no image block, 1 -> static image,
 //                         2+ -> auto-advancing slideshow in the detail panel
@@ -40,7 +42,8 @@ const dataDir = join(postsDir, 'data');
 const indexPath = join(root, 'index.html');
 const START = '// __POSTS_DATA_START__';
 const END = '// __POSTS_DATA_END__';
-const CATEGORIES = ['professional', 'personal']; // valid values for the frontmatter key
+const CATEGORIES = ['professional', 'weblog']; // valid values for the frontmatter key
+const WRITING_TYPES = ['professional', 'personal']; // weblog sub-filter values
 
 // ---------- frontmatter (simple key: value subset, with "- " lists) ----------
 function parseFrontmatter(file, src) {
@@ -143,9 +146,14 @@ function build() {
       throw new Error(f + ': category must be one of ' + CATEGORIES.join(', '));
     }
     const photos = photosOf(meta);
+    const type = cat === 'weblog' ? (meta.type || 'personal') : null;
+    if (type && !WRITING_TYPES.includes(type)) {
+      throw new Error(f + ': type must be one of ' + WRITING_TYPES.join(', '));
+    }
     const rec = {
       slug: basename(f, '.md'),
       category: cat,
+      type,
       title: req(f, meta, 'title'),
       date: req(f, meta, 'date'),
       location: req(f, meta, 'location'),

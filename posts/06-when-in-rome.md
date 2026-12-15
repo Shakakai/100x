@@ -5,7 +5,8 @@ location: Rome, Italy
 pin: ROME, ITALY
 lat: 41.90
 lon: 12.50
-category: personal
+category: weblog
+type: personal
 photos:
   - https://picsum.photos/seed/rome15a/900/500
   - https://picsum.photos/seed/rome15b/900/500

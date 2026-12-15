@@ -1,7 +1,28 @@
 [
   {
+    "slug": "10-the-moat-is-time",
+    "category": "weblog",
+    "type": "professional",
+    "title": "The Moat Is Time",
+    "date": "Dec 2026",
+    "location": "Pittsburgh, PA",
+    "pin": "PITTSBURGH, PA",
+    "lat": 40.44,
+    "lon": -80,
+    "org": null,
+    "url": null,
+    "photos": [
+      "images/blog/the-moat-is-time.png"
+    ],
+    "photo": "images/blog/the-moat-is-time.png",
+    "tag": "ESSAY",
+    "excerpt": "Data, brand, distribution, and software are all time in disguise. As AI collapses build cycles from years to weeks, the real question for founders and product leaders is where their calendar-time advantage comes from — and why hardware just got more interesting.",
+    "sortKey": 24323
+  },
+  {
     "slug": "01-epistemix",
     "category": "professional",
+    "type": null,
     "title": "Chief Product Officer",
     "date": "Mar 2025 — Present",
     "location": "Pittsburgh, PA",
@@ -19,6 +40,7 @@
   {
     "slug": "02-100x-ai-consulting",
     "category": "professional",
+    "type": null,
     "title": "Founder / Fractional Chief AI Officer",
     "date": "Aug 2023 — Mar 2025",
     "location": "Seattle, WA",
@@ -35,7 +57,8 @@
   },
   {
     "slug": "08-volcano-coffee-run",
-    "category": "personal",
+    "category": "weblog",
+    "type": "personal",
     "title": "Volcano Coffee Run",
     "date": "Apr 2023",
     "location": "Kona, Big Island, HI",
@@ -55,7 +78,8 @@
   },
   {
     "slug": "03-the-ancestral-detour",
-    "category": "personal",
+    "category": "weblog",
+    "type": "personal",
     "title": "The Ancestral Detour",
     "date": "Aug 2022",
     "location": "Glenfarne, Ireland",
@@ -72,7 +96,8 @@
   },
   {
     "slug": "05-reef-and-ruins",
-    "category": "personal",
+    "category": "weblog",
+    "type": "personal",
     "title": "Reef & Ruins",
     "date": "Jan 2021",
     "location": "Belmopan, Belize",
@@ -92,6 +117,7 @@
   {
     "slug": "03-jaspr-health",
     "category": "professional",
+    "type": null,
     "title": "Chief Technology Officer",
     "date": "May 2020 — Aug 2023",
     "location": "Seattle, WA",
@@ -108,7 +134,8 @@
   },
   {
     "slug": "01-midnight-sun-drive",
-    "category": "personal",
+    "category": "weblog",
+    "type": "personal",
     "title": "Midnight Sun Drive",
     "date": "Jun 2019",
     "location": "Reykjavik, Iceland",
@@ -131,6 +158,7 @@
   {
     "slug": "04-remarkably",
     "category": "professional",
+    "type": null,
     "title": "Chief Technology Officer",
     "date": "Jan 2019 — Mar 2020",
     "location": "Seattle, WA",
@@ -147,7 +175,8 @@
   },
   {
     "slug": "04-island-hopping",
-    "category": "personal",
+    "category": "weblog",
+    "type": "personal",
     "title": "Island Hopping",
     "date": "Mar 2018",
     "location": "Bali, Indonesia",
@@ -169,6 +198,7 @@
   {
     "slug": "05-stormx",
     "category": "professional",
+    "type": null,
     "title": "AdTech Consultant",
     "date": "Jan 2018 — Dec 2018",
     "location": "Seattle, WA",
@@ -185,7 +215,8 @@
   },
   {
     "slug": "07-street-food-diplomacy",
-    "category": "personal",
+    "category": "weblog",
+    "type": "personal",
     "title": "Street Food Diplomacy",
     "date": "Nov 2017",
     "location": "Hanoi, Vietnam",
@@ -202,7 +233,8 @@
   },
   {
     "slug": "02-neon-and-ramen",
-    "category": "personal",
+    "category": "weblog",
+    "type": "personal",
     "title": "Neon & Ramen",
     "date": "Oct 2016",
     "location": "Tokyo, Japan",
@@ -223,7 +255,8 @@
   },
   {
     "slug": "06-when-in-rome",
-    "category": "personal",
+    "category": "weblog",
+    "type": "personal",
     "title": "When in Rome",
     "date": "Sep 2015",
     "location": "Rome, Italy",
@@ -244,6 +277,7 @@
   {
     "slug": "06-thoughtleadr",
     "category": "professional",
+    "type": null,
     "title": "Founder / Chief Product Officer",
     "date": "May 2011 — Nov 2018",
     "location": "San Francisco, CA",
@@ -261,6 +295,7 @@
   {
     "slug": "07-reigndesign",
     "category": "professional",
+    "type": null,
     "title": "Founder / Head of Technology",
     "date": "Feb 2009 — Mar 2011",
     "location": "Shanghai, China",
@@ -278,6 +313,7 @@
   {
     "slug": "08-ibm",
     "category": "professional",
+    "type": null,
     "title": "Software Engineer",
     "date": "Jun 2007 — Feb 2009",
     "location": "Shanghai, China",
@@ -295,6 +331,7 @@
   {
     "slug": "09-wake-forest",
     "category": "professional",
+    "type": null,
     "title": "B.A. Biology & Economics",
     "date": "Class of 2005",
     "location": "Winston-Salem, NC",

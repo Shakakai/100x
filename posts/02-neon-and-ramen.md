@@ -5,7 +5,8 @@ location: Tokyo, Japan
 pin: TOKYO, JAPAN
 lat: 35.68
 lon: 139.69
-category: personal
+category: weblog
+type: personal
 photos:
   - https://picsum.photos/seed/tokyo16a/900/500
   - https://picsum.photos/seed/tokyo16b/900/500

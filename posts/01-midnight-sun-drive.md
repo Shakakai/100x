@@ -5,7 +5,8 @@ location: Reykjavik, Iceland
 pin: REYKJAVIK, ICELAND
 lat: 64.15
 lon: -21.94
-category: personal
+category: weblog
+type: personal
 photos:
   - https://picsum.photos/seed/iceland19a/900/500
   - https://picsum.photos/seed/iceland19b/900/500
